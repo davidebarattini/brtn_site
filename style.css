@@ -659,6 +659,12 @@ body.menu-open {
   .projects-section .section-title {
     font-size: 28px; /* come "About me" e gli altri titoli su mobile */
   }
+
+  /* Titolo un po' più vicino ai progetti su mobile: 32px invece di 48
+     (8px qui + 24px del gutter della griglia) */
+  .projects-section .row {
+    margin-top: 8px !important;
+  }
 }
 
 @media (max-width: 576px) {
