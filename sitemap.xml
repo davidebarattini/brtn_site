@@ -28,6 +28,9 @@
       <image:loc>https://brtnvisuals.com/img/Action/05_Action.jpg</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://brtnvisuals.com/img/Action/5.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/06_Action.jpg</image:loc>
     </image:image>
     <image:image>
@@ -37,13 +40,7 @@
       <image:loc>https://brtnvisuals.com/img/Action/08_Action.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://brtnvisuals.com/img/Action/10_Action.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/11_Action.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Action/12_Action.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/13_Action.jpg</image:loc>
@@ -67,16 +64,13 @@
       <image:loc>https://brtnvisuals.com/img/Action/18_Action.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://brtnvisuals.com/img/Action/19_Action.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/20_Action.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://brtnvisuals.com/img/Action/21_Action.jpg</image:loc>
+      <image:loc>https://brtnvisuals.com/img/Action/DSC01498.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://brtnvisuals.com/img/Action/22_Action.jpg</image:loc>
+      <image:loc>https://brtnvisuals.com/img/Action/DSC07248.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -251,43 +245,6 @@
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Morzine/17_DSC03456.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://brtnvisuals.com/Project2.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/01_md_7.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/02_md_8.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/03_md_9.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/04_md_10.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/05_md_1.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/06_md_2.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/08_md_4.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/09_md_5.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/10_md_6.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/11_md_11.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Madesimo/12_md_12.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -505,6 +462,78 @@
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/WRC_Sardegna/29_WRC.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brtnvisuals.com/Project8.html</loc>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Running_Motions/2.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Running_Motions/3.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Running_Motions/4.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Running_Motions/5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Running_Motions/7.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Running_Motions/8.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Running_Motions/9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Running_Motions/10.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Running_Motions/DSC01562.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brtnvisuals.com/Project9.html</loc>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/2.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/3.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/4.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/5.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/6.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/7.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/8.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/9.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/10.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/11.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/12.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/13.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/14.jpg</image:loc>
     </image:image>
   </url>
   <url>

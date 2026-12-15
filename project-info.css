@@ -37,3 +37,12 @@
   color: var(--dark-text, #ececec);
   text-align: right;
 }
+
+/* Più aria tra l'ultima riga (Equipment) e la foto sotto: la colonna di
+   destra parte dopo l'altezza del blocco (project-gallery-render.js), quindi
+   basta allungare il blocco. Su mobile c'è già il margine sotto le info. */
+@media (min-width: 577px) {
+  .project-grid > .project-info {
+    padding-bottom: 24px;
+  }
+}

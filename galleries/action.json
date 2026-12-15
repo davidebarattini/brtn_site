@@ -1,6 +1,6 @@
 {
   "title": "Action",
-  "generatedAt": "2026-12-15T21:17:25.611Z",
+  "generatedAt": "2026-12-15T23:48:54.507Z",
   "images": [
     {
       "src": "img/Action/01_Action.jpg",
@@ -33,28 +33,28 @@
       "thumb": "img/thumbs/Action/05_Action.jpg"
     },
     {
-      "src": "img/Action/06_Action.jpg",
+      "src": "img/Action/5.jpg",
       "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 6",
+      "orientation": "landscape",
+      "thumb": "img/thumbs/Action/5.jpg"
+    },
+    {
+      "src": "img/Action/06_Action.jpg",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 7",
       "orientation": "portrait",
       "thumb": "img/thumbs/Action/06_Action.jpg"
     },
     {
       "src": "img/Action/07_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 7",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 8",
       "orientation": "landscape",
       "thumb": "img/thumbs/Action/07_Action.jpg"
     },
     {
       "src": "img/Action/08_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 8",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 9",
       "orientation": "landscape",
       "thumb": "img/thumbs/Action/08_Action.jpg"
-    },
-    {
-      "src": "img/Action/10_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 9",
-      "orientation": "portrait",
-      "thumb": "img/thumbs/Action/10_Action.jpg"
     },
     {
       "src": "img/Action/11_Action.jpg",
@@ -63,76 +63,64 @@
       "thumb": "img/thumbs/Action/11_Action.jpg"
     },
     {
-      "src": "img/Action/12_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 11",
-      "orientation": "portrait",
-      "thumb": "img/thumbs/Action/12_Action.jpg"
-    },
-    {
       "src": "img/Action/13_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 12",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 11",
       "orientation": "landscape",
       "thumb": "img/thumbs/Action/13_Action.jpg"
     },
     {
       "src": "img/Action/14_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 13",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 12",
       "orientation": "portrait",
       "thumb": "img/thumbs/Action/14_Action.jpg"
     },
     {
       "src": "img/Action/15_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 14",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 13",
       "orientation": "landscape",
       "thumb": "img/thumbs/Action/15_Action.jpg"
     },
     {
       "src": "img/Action/16_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 15",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 14",
       "orientation": "portrait",
       "thumb": "img/thumbs/Action/16_Action.jpg"
     },
     {
       "src": "img/Action/17_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 16",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 15",
       "orientation": "landscape",
       "thumb": "img/thumbs/Action/17_Action.jpg"
     },
     {
       "src": "img/Action/17_DSC03456.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 17",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 16",
       "orientation": "landscape",
       "thumb": "img/thumbs/Action/17_DSC03456.jpg"
     },
     {
       "src": "img/Action/18_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 18",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 17",
       "orientation": "landscape",
       "thumb": "img/thumbs/Action/18_Action.jpg"
     },
     {
-      "src": "img/Action/19_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 19",
-      "orientation": "landscape",
-      "thumb": "img/thumbs/Action/19_Action.jpg"
-    },
-    {
       "src": "img/Action/20_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 20",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 18",
       "orientation": "landscape",
       "thumb": "img/thumbs/Action/20_Action.jpg"
     },
     {
-      "src": "img/Action/21_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 21",
-      "orientation": "landscape",
-      "thumb": "img/thumbs/Action/21_Action.jpg"
+      "src": "img/Action/DSC01498.jpg",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 19",
+      "orientation": "portrait",
+      "thumb": "img/thumbs/Action/DSC01498.jpg"
     },
     {
-      "src": "img/Action/22_Action.jpg",
-      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 22",
+      "src": "img/Action/DSC07248.jpg",
+      "alt": "Action sports photography by Davide Barattini (brtn.visuals) – photo 20",
       "orientation": "landscape",
-      "thumb": "img/thumbs/Action/22_Action.jpg"
+      "thumb": "img/thumbs/Action/DSC07248.jpg"
     }
   ]
 }

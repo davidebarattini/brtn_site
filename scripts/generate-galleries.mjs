@@ -37,13 +37,6 @@ const GALLERIES = [
     alt: "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini",
   },
   {
-    key: "madesimo",
-    title: "Madesimo",
-    dir: "img/Madesimo",
-    page: "Project2.html",
-    alt: "Garpez Racing mountain biking at Madesimo Bike Park, photographed by Davide Barattini",
-  },
-  {
     key: "studio_photography",
     title: "Studio Photography",
     dir: "img/Studio_Photography",
@@ -71,6 +64,20 @@ const GALLERIES = [
     page: "Project7.html",
     alt: "WRC Rally Italia Sardegna, photographed by Davide Barattini",
   },
+  {
+    key: "running_motions",
+    title: "Running Motions",
+    dir: "img/Running_Motions",
+    page: "Project8.html",
+    alt: "Running Motions, running photography by Davide Barattini",
+  },
+  {
+    key: "cerro_abajo_genova",
+    title: "Red Bull Genova Cerro Abajo",
+    dir: "img/Cerro_Abajo_Genova",
+    page: "Project9.html",
+    alt: "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini",
+  },
   { key: "quater", title: "Quater", dir: "img/Quater", alt: "Photography by Davide Barattini" },
 ];
 
@@ -82,11 +89,12 @@ const SITEMAP_PAGES = [
   "People.html",
   "Places.html",
   "Project1.html",
-  "Project2.html",
   "Project3.html",
   "Project4.html",
   "Project6.html",
   "Project7.html",
+  "Project8.html",
+  "Project9.html",
   "privacy.html",
   "cookie.html",
 ];
@@ -115,7 +123,8 @@ function compareFilenamesForGallery(a, b) {
 
 /** La copertina del progetto sta nella stessa cartella ma non fa parte della galleria. */
 function isCover(filename) {
-  return /^copertina\b/i.test(path.basename(filename, path.extname(filename)));
+  // Anche "Copertina_2" ecc.: le copertine fatte da più foto
+  return /^copertina(?:[_\-\s]?\d+)?$/i.test(path.basename(filename, path.extname(filename)));
 }
 
 /** Dimensioni reali da JPEG (marker SOF) e PNG (IHDR). Niente dipendenze esterne. */

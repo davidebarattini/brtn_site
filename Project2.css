@@ -1286,6 +1286,27 @@ footer {
   overflow: hidden;    /* nasconde gli angoli esterni dell’iframe */
 }
 
+/* Copertina fatta da due foto verticali affiancate (Running Motions): stesso
+   distacco della griglia sotto, 12px (8px da tablet in giù) */
+.cover-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cover-pair img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+@media (max-width: 992px) {
+  .cover-pair {
+    gap: 8px;
+  }
+}
+
 .foto-wrapper .ratio img {
   width: 100%;
   height: 100%;

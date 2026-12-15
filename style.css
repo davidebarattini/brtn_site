@@ -100,6 +100,14 @@
   }
 }
 
+/* Casetta bianca nel deserto (DSC03793): sta a circa 3/4 della foto, quindi
+   su telefono e tablet in verticale il taglio si centra su di lei */
+@media (max-width: 992px) {
+  .hero-image .hero-img-7 {
+    background-position: 80% center !important;
+  }
+}
+
 @media (max-width: 576px) {
   .hero-text {
     margin-top: 176px; /* o qualsiasi valore necessario */
