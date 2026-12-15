@@ -3,15 +3,15 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://brtnvisuals.com/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://brtnvisuals.com/About.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://brtnvisuals.com/action.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/01_Action.jpg</image:loc>
     </image:image>
@@ -81,7 +81,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/People.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/People/01_People.jpg</image:loc>
     </image:image>
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/Places.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Places/01_Places1_low.jpg</image:loc>
     </image:image>
@@ -203,7 +203,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/Project1.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Morzine/02_Action7.jpg</image:loc>
     </image:image>
@@ -255,7 +255,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/Project2.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Madesimo/01_md_7.jpg</image:loc>
     </image:image>
@@ -292,7 +292,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/Project3.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Studio_Photography/02_People_13.jpg</image:loc>
     </image:image>
@@ -350,7 +350,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/Project4.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/02_Trofeo.jpg</image:loc>
     </image:image>
@@ -417,11 +417,11 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/Project6.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://brtnvisuals.com/Project7.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/WRC_Sardegna/01_WRC.jpg</image:loc>
     </image:image>
@@ -509,10 +509,10 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/privacy.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://brtnvisuals.com/cookie.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>

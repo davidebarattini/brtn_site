@@ -626,7 +626,7 @@ body.menu-open {
 }
 
 .projects-section .row{
-  margin-top: 24px !important;
+  margin-top: 12px !important; /* 12px + 24px del gutter = 36px dal titolo */
 }
 
 /* Descrizione delle card progetto */
@@ -660,10 +660,13 @@ body.menu-open {
     font-size: 28px; /* come "About me" e gli altri titoli su mobile */
   }
 
-  /* Titolo un po' più vicino ai progetti su mobile: 32px invece di 48
-     (8px qui + 24px del gutter della griglia) */
+  /* Titolo più vicino ai progetti su mobile: 24px (solo il gutter della griglia) */
+  .projects-section .section-title {
+    margin-bottom: 0;
+  }
+
   .projects-section .row {
-    margin-top: 8px !important;
+    margin-top: 0 !important;
   }
 }
 

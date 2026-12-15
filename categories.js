@@ -1,11 +1,48 @@
 // ---------------- Action / People / Places: foto che segue il cursore ----------------
-// Solo con mouse/trackpad. La foto della categoria compare centrata sul
-// cursore e lo segue con un leggero ritardo; si aggiorna una volta per
-// fotogramma e solo mentre è visibile o in movimento.
+// Vale per la sezione "Some shots" in fondo alle pagine e per le stesse voci
+// nel menu. Solo con mouse/trackpad: la foto compare centrata sul cursore e
+// lo segue con un leggero ritardo, aggiornata una volta per fotogramma e solo
+// mentre è visibile o in movimento.
+// A ogni passaggio compare una foto a caso della galleria di quella categoria
+// (diversa dalla precedente); finché gli elenchi non sono pronti si usa la
+// foto della card. Si usa la miniatura leggera (img/thumbs/) se c'è, e il
+// riquadro prende il formato della foto: verticale o orizzontale.
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-  document.querySelectorAll(".cat-list-section").forEach((section) => {
+  // Elenchi delle foto delle gallerie, scaricati al primo passaggio del mouse
+  const GALLERIES = { action: "action", people: "people", places: "places" };
+  const pools = {};
+  const lastPick = {};
+  let poolsRequested = false;
+
+  function loadPools() {
+    if (poolsRequested) return;
+    poolsRequested = true;
+    Object.entries(GALLERIES).forEach(([cat, key]) => {
+      fetch(`/galleries/${key}.json`, { cache: "no-cache" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const images = Array.isArray(data?.images) ? data.images : [];
+          if (images.length) pools[cat] = images.map((img) => `/${img.thumb || img.src}`);
+        })
+        .catch(() => {});
+    });
+  }
+
+  // Foto a caso della categoria, mai uguale all'ultima mostrata
+  function randomPhoto(cat) {
+    const pool = pools[cat];
+    if (!pool || pool.length === 0) return null;
+    let pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1) {
+      while (pick === lastPick[cat]) pick = pool[Math.floor(Math.random() * pool.length)];
+    }
+    lastPick[cat] = pick;
+    return pick;
+  }
+
+  document.querySelectorAll(".cat-list-section, [data-cat-float]").forEach((section) => {
     const float = section.querySelector(".cat-float");
     if (!float) return;
     const imgs = Array.from(float.querySelectorAll("img"));
@@ -14,6 +51,8 @@
     let x = 0;
     let y = 0;
     let running = false;
+    let hoverToken = 0;
+    let activeLink = null; // voce sotto il cursore, se c'è
 
     function tick() {
       x += (targetX - x) * 0.18;
@@ -26,27 +65,87 @@
       }
     }
 
+    // Verticale o orizzontale secondo la foto da mostrare (source: l'immagine
+    // caricata da cui leggere le dimensioni)
+    function setShape(source) {
+      if (!source || !source.naturalWidth) return;
+      const landscape = source.naturalWidth > source.naturalHeight;
+      float.classList.toggle("is-landscape", landscape);
+      float.classList.toggle("is-portrait", !landscape);
+    }
+
+    function show(img, source = img) {
+      setShape(source);
+      imgs.forEach((i) => i.classList.toggle("is-active", i === img));
+      float.classList.add("is-visible");
+      if (!running) {
+        running = true;
+        requestAnimationFrame(tick);
+      }
+    }
+
+    function hide() {
+      hoverToken += 1;
+      activeLink = null;
+      float.classList.remove("is-visible");
+    }
+
     section.addEventListener("pointermove", (e) => {
       targetX = e.clientX;
       targetY = e.clientY;
     });
 
+    // "mouseleave" a volte non arriva: la foto non deve restare appesa.
+    // Il mouse si è mosso fuori dalla voce
+    document.addEventListener("pointermove", (e) => {
+      if (activeLink && !activeLink.contains(e.target)) hide();
+    }, { passive: true });
+    // Scroll con la rotella senza muovere il mouse: la voce scivola via
+    window.addEventListener("scroll", () => {
+      if (!activeLink) return;
+      const el = document.elementFromPoint(targetX, targetY);
+      if (!el || !activeLink.contains(el)) hide();
+    }, { passive: true });
+    // Mouse fuori dalla finestra, cambio scheda, ritorno con "indietro"
+    // (la pagina tornerebbe com'era, con la foto ancora visibile)
+    document.documentElement.addEventListener("mouseleave", () => activeLink && hide());
+    window.addEventListener("blur", () => activeLink && hide());
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", hide);
+
     section.querySelectorAll("[data-cat]").forEach((link) => {
       link.addEventListener("mouseenter", (e) => {
+        loadPools();
+        const cat = link.dataset.cat;
+        const img = imgs.find((i) => i.dataset.cat === cat);
+        if (!img) return;
+        activeLink = link;
         if (!float.classList.contains("is-visible")) {
           // Compare già sotto il cursore, senza "volare" da dove era rimasta
           x = targetX = e.clientX;
           y = targetY = e.clientY;
           float.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         }
-        imgs.forEach((img) => img.classList.toggle("is-active", img.dataset.cat === link.dataset.cat));
-        float.classList.add("is-visible");
-        if (!running) {
-          running = true;
-          requestAnimationFrame(tick);
+        const token = ++hoverToken;
+        const next = randomPhoto(cat);
+        if (!next) {
+          show(img);
+          return;
         }
+        // La nuova foto compare solo quando è caricata (niente riquadro vuoto)
+        const loader = new Image();
+        const done = () => {
+          if (token !== hoverToken) return; // il mouse è già su un'altra voce
+          img.src = next;
+          show(img, loader); // img non ha ancora le dimensioni della nuova foto
+        };
+        loader.onload = done;
+        loader.onerror = () => {
+          if (token === hoverToken) show(img);
+        };
+        loader.src = next;
       });
-      link.addEventListener("mouseleave", () => float.classList.remove("is-visible"));
+      link.addEventListener("mouseleave", hide);
     });
   });
 })();

@@ -1,0 +1,39 @@
+/* ---------------- Info del progetto: Date, Location, Client, Equipment ----------------
+   Una riga per voce, separate da linee sottili: il nome a sinistra in grigio
+   (come i testi secondari del footer), il valore a destra in bianco. Tutto
+   in regular. Caricato dopo il CSS della pagina. */
+.project-info .info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 32px;
+  margin: 0;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Linee solo tra una voce e l'altra: niente sopra la prima e sotto l'ultima */
+.project-info .info-row + .info-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.project-info .info-row:first-child {
+  padding-top: 0;
+}
+
+.project-info .info-row:last-child {
+  padding-bottom: 0;
+}
+
+.project-info .info-label {
+  flex: none;
+  color: var(--dark-muted, #a3a3a3);
+}
+
+/* Equipment: un oggetto per riga */
+.project-info .info-value {
+  color: var(--dark-text, #ececec);
+  text-align: right;
+}

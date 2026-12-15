@@ -38,13 +38,19 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "24"
+      # Miniature leggere per la foto che segue il cursore in "Some shots"
+      # (non stanno nel repository: si rifanno a ogni pubblicazione)
+      - name: Make thumbnails
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick
+          bash scripts/make-thumbs.sh img/Action img/People img/Places
       - name: Generate galleries JSON and sitemap
         run: node scripts/generate-galleries.mjs
       # Autore, credito e copyright nei metadati delle foto pubblicate
       # (i file nel repository restano quelli originali)
       - name: Add photo credits to image metadata
         run: |
-          sudo apt-get update -qq
           sudo apt-get install -y -qq libimage-exiftool-perl
           bash scripts/add-photo-credits.sh img
       - name: Setup Pages

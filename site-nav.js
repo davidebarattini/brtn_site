@@ -68,7 +68,23 @@
       const closeBtn = document.querySelector(".mobile-menu .close-menu");
       if (!toggler || !mobileMenu || !closeBtn) return;
 
+      // "Some shots": su desktop si apre col mouse (solo CSS); su telefono e
+      // tablet si apre e chiude toccando la voce, con il + e il −
+      const subToggle = mobileMenu.querySelector(".submenu-toggle");
+      const subItem = subToggle && subToggle.closest(".has-submenu");
+      function setSubmenu(open) {
+        if (!subItem) return;
+        subItem.classList.toggle("is-open", open);
+        subToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      if (subToggle) {
+        subToggle.addEventListener("click", () => {
+          setSubmenu(!subItem.classList.contains("is-open"));
+        });
+      }
+
       function setMenu(open) {
+        if (!open) setSubmenu(false);
         mobileMenu.classList.toggle("active", open);
         toggler.classList.toggle("active", open);
         // Blocca lo scroll della pagina mentre il menu copre tutto

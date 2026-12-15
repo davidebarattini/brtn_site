@@ -1,121 +1,144 @@
 {
   "title": "People",
-  "generatedAt": "2026-10-28T01:56:02.993Z",
+  "generatedAt": "2026-12-15T21:17:25.623Z",
   "images": [
     {
       "src": "img/People/01_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 1",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/01_People.jpg"
     },
     {
       "src": "img/People/02_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 2",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/02_People.jpg"
     },
     {
       "src": "img/People/03_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 3",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": "img/thumbs/People/03_People.jpg"
     },
     {
       "src": "img/People/04_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 4",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": "img/thumbs/People/04_People.jpg"
     },
     {
       "src": "img/People/05_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 5",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/05_People.jpg"
     },
     {
       "src": "img/People/06_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 6",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/06_People.jpg"
     },
     {
       "src": "img/People/07_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 7",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": "img/thumbs/People/07_People.jpg"
     },
     {
       "src": "img/People/08_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 8",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/08_People.jpg"
     },
     {
       "src": "img/People/09_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 9",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": "img/thumbs/People/09_People.jpg"
     },
     {
       "src": "img/People/10_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 10",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/10_People.jpg"
     },
     {
       "src": "img/People/11_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 11",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/11_People.jpg"
     },
     {
       "src": "img/People/12_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 12",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/12_People.jpg"
     },
     {
       "src": "img/People/13_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 13",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/13_People.jpg"
     },
     {
       "src": "img/People/14_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 14",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/14_People.jpg"
     },
     {
       "src": "img/People/15_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 15",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/15_People.jpg"
     },
     {
       "src": "img/People/16_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 16",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/16_People.jpg"
     },
     {
       "src": "img/People/17_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 17",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": "img/thumbs/People/17_People.jpg"
     },
     {
       "src": "img/People/18_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 18",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/18_People.jpg"
     },
     {
       "src": "img/People/19_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 19",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/19_People.jpg"
     },
     {
       "src": "img/People/20_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 20",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/20_People.jpg"
     },
     {
       "src": "img/People/21_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 21",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/21_People.jpg"
     },
     {
       "src": "img/People/22_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 22",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "thumb": "img/thumbs/People/22_People.jpg"
     },
     {
       "src": "img/People/23_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 23",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "thumb": "img/thumbs/People/23_People.jpg"
     }
   ]
 }

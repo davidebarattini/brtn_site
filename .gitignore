@@ -2,3 +2,6 @@
 # (limite 100 MB a file, 1 GB per il sito). Stanno su un servizio esterno.
 img/*/Download/
 *.zip
+
+# Miniature create da scripts/make-thumbs.sh (in locale e nella GitHub Action)
+img/thumbs/

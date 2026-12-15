@@ -1,0 +1,284 @@
+/* ---------------- Menu hamburger: lista con linee sottili ----------------
+   Voci grandi in regular separate da linee orizzontali sottili; le sottovoci
+   di "Portfolio" sempre aperte, in grigio, una sotto l'altra. Caricato dopo il CSS di ogni pagina: sovrascrive la
+   vecchia lista centrata. */
+
+/* La lista parte in alto, sotto la testata, e occupa tutta la larghezza */
+.mobile-menu .menu-body {
+  align-items: flex-start;
+  padding: 56px 0 48px;
+}
+
+.mobile-menu ul.mobile-nav {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.mobile-menu ul.mobile-nav > li,
+.mobile-menu ul.mobile-nav > li:last-child {
+  margin-bottom: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.mobile-menu ul.mobile-nav a,
+.mobile-menu .menu-label {
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* Voci di "Some shots" nel menu: come la sezione in fondo alle pagine.
+   Grigie, quella sotto il mouse diventa piena e sta sopra la foto che segue
+   il cursore (categories.js); niente linee tra di loro. Su mobile solo le
+   scritte. */
+/* Sottovoci chiuse: si aprono con una dissolvenza verso il basso. Su desktop
+   restano aperte finché il mouse è sulla zona di "Some shots"; su telefono e
+   tablet si aprono toccando la voce (+ / −). Ogni voce occupa tutta la riga,
+   così la foto compare lungo tutta la linea, come nella sezione della home */
+/* L'altezza si anima sull'altezza vera della lista (righe della griglia da
+   0fr a 1fr), così il movimento è uniforme; le voci compaiono in
+   dissolvenza, ferme al loro posto. Apertura un po' ritardata su desktop. */
+/* Contenitore della lista: una sola riga di griglia che va da 0fr a 1fr,
+   cioè dall'altezza zero all'altezza vera della lista */
+.mobile-menu .submenu-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.mobile-menu ul.submenu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s linear 0.7s;
+}
+
+/* Spazio sopra la prima voce: dentro la lista, così sparisce quando è chiusa */
+.mobile-menu ul.submenu li:first-child {
+  margin-top: 14px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .mobile-menu .has-submenu.is-open .submenu-wrap {
+    grid-template-rows: 1fr;
+    transition-duration: 0.9s;
+  }
+
+  .mobile-menu .has-submenu.is-open ul.submenu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s ease 0.15s, visibility 0s;
+  }
+}
+
+/* Desktop: si apre dopo un attimo (passando veloci sopra non scatta) e un
+   po' più lentamente di come si chiude; il + diventa − insieme */
+@media (hover: hover) and (pointer: fine) {
+  .mobile-menu .has-submenu:hover .submenu-wrap,
+  .mobile-menu .has-submenu:focus-within .submenu-wrap {
+    grid-template-rows: 1fr;
+    transition-duration: 0.9s;
+    transition-delay: 0.18s;
+  }
+
+  .mobile-menu .has-submenu:hover ul.submenu,
+  .mobile-menu .has-submenu:focus-within ul.submenu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s ease 0.33s, visibility 0s 0.18s;
+  }
+
+  .mobile-menu .has-submenu:hover .submenu-sign::after,
+  .mobile-menu .has-submenu:focus-within .submenu-sign::after {
+    transform: rotate(0deg);
+    transition-delay: 0.18s;
+  }
+}
+
+/* "Some shots": è un pulsante, ma ha l'aspetto delle altre voci */
+.mobile-menu .submenu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: default;
+}
+
+/* + e −: due linee sottili, quella verticale ruota e si sovrappone
+   all'altra quando è aperto (desktop e mobile) */
+.submenu-sign {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 576px) {
+  .submenu-sign {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.submenu-sign::before,
+.submenu-sign::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  margin-top: -0.5px;
+  background-color: rgba(255, 255, 255, 0.22); /* come le linee del menu */
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.submenu-sign::after {
+  transform: rotate(90deg);
+}
+
+
+@media (hover: none), (pointer: coarse) {
+  .mobile-menu .submenu-toggle {
+    cursor: pointer;
+  }
+
+  .has-submenu.is-open .submenu-sign::after {
+    transform: rotate(0deg);
+  }
+}
+
+.mobile-menu ul.submenu li,
+.mobile-menu ul.submenu li:last-child {
+  margin-bottom: 0;
+}
+
+/* Stessa misura della lista "Some shots" in fondo alla home (3.5rem, 28px su
+   mobile) e stessa altezza delle righe, ma senza le linee tra le voci */
+.mobile-menu ul.submenu li a {
+  display: block;
+  padding: 10px 0;
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #fff;
+}
+
+/* Niente linea in hover: come nella sezione "Some shots" */
+.mobile-menu ul.submenu li a::after {
+  display: none;
+}
+
+.mobile-menu ul.submenu .cat-word {
+  display: inline-block;
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+}
+
+.mobile-menu ul.submenu a:hover .cat-word,
+.mobile-menu ul.submenu a:focus-visible .cat-word {
+  position: relative;
+  z-index: 3;
+  opacity: 1;
+}
+
+/* Senza mouse: solo le scritte, in grigio leggibile */
+@media (hover: none), (pointer: coarse) {
+  .mobile-menu ul.submenu .cat-word {
+    opacity: 0.6;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .mobile-menu .menu-body {
+    padding: 40px 0 32px;
+  }
+
+  .mobile-menu ul.mobile-nav > li,
+  .mobile-menu ul.mobile-nav > li:last-child {
+    padding: 10px 0;
+  }
+
+  .mobile-menu ul.submenu li:first-child {
+    margin-top: 8px;
+  }
+
+  .mobile-menu ul.submenu li a {
+    font-size: 28px;
+  }
+}
+
+/* A menu aperto le voci finiscono con "transform: none" invece di
+   translateY(0): così non restano chiuse in un loro livello e la parola in
+   hover può stare sopra la foto che segue il cursore */
+.mobile-menu.active ul.mobile-nav > li {
+  transform: none;
+}
+
+/* Chiudi (menu e foto ingrandita): la scritta "Close" al posto della X, nello
+   stile di "Return"; in hover una linea si disegna da sinistra */
+.mobile-menu .close-menu,
+.lightbox .close {
+  padding: 12px 0;
+  font-size: 14px;
+  color: #fff;
+}
+
+.close-text {
+  position: relative;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+
+.close-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.close-menu:hover .close-text::after,
+.close-menu:focus-visible .close-text::after,
+.lightbox .close:hover .close-text::after,
+.lightbox .close:focus-visible .close-text::after {
+  transform: scaleX(1);
+}
+
+/* Contact e Socials in basso a sinistra, allineati alle voci del menu */
+.mobile-menu .menu-foot {
+  justify-content: flex-start;
+}
+
+/* Tablet e mobile: miniatura rettangolare a fine riga, come nella sezione
+   "Some shots" (stessa misura, da categories.css) */
+@media (max-width: 992px) {
+  .mobile-menu ul.submenu li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}

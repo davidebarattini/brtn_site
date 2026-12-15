@@ -167,6 +167,15 @@ async function getOrientation(absPath) {
   }
 }
 
+async function fileExists(absPath) {
+  try {
+    await fs.access(absPath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function listImages(relativeDir, altText) {
   const absDir = path.join(PROJECT_ROOT, relativeDir);
   let entries;
@@ -184,12 +193,21 @@ async function listImages(relativeDir, altText) {
     .filter((name) => !isCover(name)) // la copertina non va in galleria
     .sort(compareFilenamesForGallery);
 
+  // Miniatura leggera (img/thumbs/<Cartella>/), creata da scripts/make-thumbs.sh:
+  // la usa la foto che segue il cursore in "Some shots". Solo se esiste.
+  const thumbDir = `img/thumbs/${path.basename(relativeDir)}`;
+
   return Promise.all(
-    names.map(async (name, i) => ({
-      src: `${relativeDir}/${name}`.replaceAll("\\", "/"),
-      alt: `${altText} – photo ${i + 1}`,
-      orientation: await getOrientation(path.join(absDir, name)),
-    }))
+    names.map(async (name, i) => {
+      const image = {
+        src: `${relativeDir}/${name}`.replaceAll("\\", "/"),
+        alt: `${altText} – photo ${i + 1}`,
+        orientation: await getOrientation(path.join(absDir, name)),
+      };
+      const thumb = `${thumbDir}/${name}`;
+      if (await fileExists(path.join(PROJECT_ROOT, thumb))) image.thumb = thumb;
+      return image;
+    })
   );
 }
 

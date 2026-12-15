@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="Places.css">
   <link rel="stylesheet" href="lightbox.css">
   <link rel="stylesheet" href="categories.css">
+  <link rel="stylesheet" href="menu.css">
   <!-- Versione scura: togliere questa riga per tornare al chiaro -->
   <link rel="stylesheet" href="dark.css">
   <!-- Animazione di entrata della pagina (nell'head per evitare il lampeggio) -->
@@ -63,28 +64,36 @@
 </nav>
 
   <!-- mobile menu -->
-<div id="mobileMenu" class="mobile-menu">
+<div id="mobileMenu" class="mobile-menu" data-cat-float>
   <div class="menu-head">
     <a class="menu-logo" href="index.html">
       <img src="img/logo_white.png" alt="brtn.visuals – Davide Barattini" height="40">
     </a>
-    <button class="close-menu" aria-label="Close menu"><svg class="bi bi-x" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg></button>
+    <button class="close-menu" aria-label="Close menu"><span class="close-text">Close</span></button>
   </div>
 
   <nav class="menu-body">
     <ul class="mobile-nav">
       <li><a href="index.html">Projects</a></li>
       <li class="has-submenu">
-        <span class="menu-label">Portfolio</span>
-        <ul class="submenu">
-          <li><a href="action.html">Action</a></li>
-          <li><a href="People.html">People</a></li>
-          <li><a href="Places.html">Places</a></li>
-        </ul>
+        <button class="menu-label submenu-toggle" type="button" aria-expanded="false" aria-controls="menuShots">Some shots<span class="submenu-sign" aria-hidden="true"></span></button>
+        <div class="submenu-wrap">
+          <ul class="submenu" id="menuShots">
+            <li><a href="action.html" data-cat="action"><span class="cat-word">Action</span><img class="cat-thumb" src="img/cards/thumb-action.jpg" alt=""></a></li>
+            <li><a href="People.html" data-cat="people"><span class="cat-word">People</span><img class="cat-thumb" src="img/cards/thumb-people.jpg" alt=""></a></li>
+            <li><a href="Places.html" data-cat="places"><span class="cat-word">Places</span><img class="cat-thumb" src="img/cards/thumb-places.jpg" alt=""></a></li>
+          </ul>
+        </div>
       </li>
       <li><a href="About.html">About</a></li>
     </ul>
   </nav>
+
+  <div class="cat-float" aria-hidden="true">
+    <img src="img/cards/action.jpg" alt="" data-cat="action" loading="lazy">
+    <img src="img/cards/people.jpg" alt="" data-cat="people" loading="lazy">
+    <img src="img/cards/places.jpg" alt="" data-cat="places" loading="lazy">
+  </div>
 
   <div class="menu-foot">
     <div class="menu-col">
@@ -198,7 +207,7 @@
 
   <!-- Lightbox -->
 <div id="lightbox" class="lightbox">
-  <button class="close" aria-label="Close"><svg class="bi bi-x" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg></button>
+  <button class="close" aria-label="Close"><span class="close-text">Close</span></button>
   <figure class="lightbox-figure">
     <img class="lightbox-img" src="" alt="">
     <figcaption class="lightbox-caption">Photo by Davide Barattini</figcaption>

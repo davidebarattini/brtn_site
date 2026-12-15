@@ -90,6 +90,18 @@ function buildGallery(container, images) {
       // Le altezze sono in unità di larghezza colonna, come HEIGHT_RATIO
       colHeights[1] = offset / colWidth;
     }
+    // Se il blocco info cambia altezza dopo (font caricato tardi, finestra
+    // ridimensionata, testo che va a capo) la colonna si sposta con lui:
+    // le foto non devono mai finire sopra il testo
+    if ("ResizeObserver" in window) {
+      if (info._infoObserver) info._infoObserver.disconnect();
+      const col = cols[1];
+      info._infoObserver = new ResizeObserver(() => {
+        if (!col.isConnected) return;
+        col.style.paddingTop = `${info.getBoundingClientRect().height + gap}px`;
+      });
+      info._infoObserver.observe(info);
+    }
   }
 
   const ordered =

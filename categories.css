@@ -68,13 +68,22 @@ body:has(.cat-list-section) .project-info-only {
   top: 0;
   left: 0;
   z-index: 2;
-  width: 260px;
-  aspect-ratio: 4 / 5;
-  margin: calc(-260px * 5 / 8) 0 0 -130px; /* centrata sul cursore */
+  /* Verticale (2:3) di base, orizzontale (3:2) per le foto orizzontali;
+     il margine negativo la tiene centrata sul cursore */
+  width: 240px;
+  height: 360px;
+  margin: -180px 0 0 -120px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease, width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1), margin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+.cat-float.is-landscape {
+  width: 340px;
+  height: 227px;
+  margin: -113px 0 0 -170px;
 }
 
 .cat-float.is-visible {
@@ -122,7 +131,7 @@ body:has(.cat-list-section) .project-info-only {
 }
 
 .cat-list-under-title {
-  margin-top: 48px; /* stessa distanza misurata tra "Projects" e la prima immagine */
+  margin-top: 36px; /* stessa distanza tra "Projects" e la prima immagine */
 }
 
 @media (max-width: 576px) {
@@ -131,9 +140,9 @@ body:has(.cat-list-section) .project-info-only {
     font-size: 28px; /* come "About me" e gli altri titoli su mobile */
   }
 
-  /* Titolo un po' più vicino alla lista su mobile, come "Projects" */
+  /* Titolo più vicino alla lista su mobile, come "Projects" */
   .cat-list-under-title {
-    margin-top: 32px;
+    margin-top: 24px;
   }
 }
 
