@@ -20,20 +20,12 @@
 
 /* Foto + didascalia: il blocco è largo quanto la foto, così la didascalia
    resta sotto il bordo destro sia per le verticali sia per le orizzontali.
-   Apertura: leggero zoom da più piccola, insieme alla dissolvenza. */
+   L'apertura (zoom dalla miniatura cliccata) la anima gallery-lightbox.js. */
 .lightbox-figure {
   margin: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  opacity: 0;
-  transform: scale(0.94);
-  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.lightbox.is-open .lightbox-figure {
-  opacity: 1;
-  transform: scale(1);
 }
 
 /* Immagine: grande su desktop, lascia spazio a X, frecce e didascalia.
@@ -74,37 +66,90 @@
   line-height: 1;
 }
 
-/* Frecce di navigazione: chevron sottili */
+/* Navigazione: le scritte "Previous" e "Next" ai lati, nello stile di
+   "Return"; in hover diventano piene e una linea si disegna da sinistra */
 .lightbox .prev,
 .lightbox .next {
   position: absolute;
   top: 50%;
+  z-index: 2;
   transform: translateY(-50%);
-  display: flex;
-  padding: 16px;
+  padding: 12px 0;
   color: #fff;
   background: none;
   border: none;
   cursor: pointer;
-  opacity: 0.75;
+  opacity: 0.6;
   user-select: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.25s ease;
 }
 
-.lightbox .prev { left: 24px; }
-.lightbox .next { right: 24px; }
-
-/* Più grandi ma con la linea sempre sottile (~1.5px a 48px) */
-.lightbox .prev svg,
-.lightbox .next svg {
-  width: 48px;
-  height: 48px;
-  stroke-width: 0.75;
-}
+.lightbox .prev { left: 40px; }
+.lightbox .next { right: 40px; }
 
 .lightbox .prev:hover,
-.lightbox .next:hover {
+.lightbox .next:hover,
+.lightbox .prev:focus-visible,
+.lightbox .next:focus-visible {
   opacity: 1;
+}
+
+.lb-nav-text {
+  position: relative;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+
+.lb-nav-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox .prev:hover .lb-nav-text::after,
+.lightbox .next:hover .lb-nav-text::after,
+.lightbox .prev:focus-visible .lb-nav-text::after,
+.lightbox .next:focus-visible .lb-nav-text::after {
+  transform: scaleX(1);
+}
+
+/* Frecce sottili: si vedono solo su mobile, al posto delle scritte */
+.lb-nav-arrow {
+  display: none;
+}
+
+/* Anteprima della foto precedente/successiva: segue il cursore, come in
+   "Some shots"; sopra la foto aperta ma sotto le scritte */
+.lb-peek {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 200px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+.lb-peek.is-visible {
+  opacity: 1;
+}
+
+.lb-peek img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
 }
 
 /* Tablet */
@@ -114,17 +159,11 @@
   }
 
   .lightbox-img {
-    max-width: calc(100vw - 160px);
+    max-width: calc(100vw - 240px); /* spazio per "Previous" e "Next" ai lati */
   }
 
-  .lightbox .prev { left: 12px; }
-  .lightbox .next { right: 12px; }
-
-  .lightbox .prev svg,
-  .lightbox .next svg {
-    width: 44px;
-    height: 44px;
-  }
+  .lightbox .prev { left: 32px; }
+  .lightbox .next { right: 32px; }
 }
 
 /* Mobile: misure dell'immagine come prima */
@@ -144,25 +183,29 @@
     font-size: 12px;
   }
 
+  /* Mobile: le frecce sottili di prima ai lati della foto, niente scritte */
   .lightbox .prev,
   .lightbox .next {
     padding: 8px;
+    opacity: 0.75;
   }
 
   .lightbox .prev { left: 0; }
   .lightbox .next { right: 0; }
 
-  .lightbox .prev svg,
-  .lightbox .next svg {
+  .lb-nav-text {
+    display: none;
+  }
+
+  .lb-nav-arrow {
+    display: block;
     width: 32px;
     height: 32px;
-    stroke-width: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lightbox,
-  .lightbox-figure {
+  .lightbox {
     transition: none;
   }
 }

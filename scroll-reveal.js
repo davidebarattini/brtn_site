@@ -10,6 +10,7 @@
     ".section-title",
     ".project-card",
     ".category-card",
+    ".cat-list li",
     "#more-projects-btn",
     ".footer-top",
     ".footer-bottom",

@@ -1,0 +1,172 @@
+/* ---------------- Versione scura del sito ----------------
+   Caricato per ultimo su tutte le pagine: sovrascrive i colori chiari dei CSS
+   delle singole pagine. Per tornare alla versione chiara basta togliere il
+   <link> a questo file. Nero "non pieno": #141414 invece di #000. */
+
+:root {
+  --dark-bg: #141414;        /* sfondo pagina */
+  --dark-surface: #1c1c1c;   /* superfici leggermente più chiare */
+  --dark-line: #2a2a2a;      /* linee e bordi */
+  --dark-text: #ececec;      /* testo principale */
+  --dark-muted: #a3a3a3;     /* testo secondario */
+
+  color-scheme: dark;
+
+  /* Bootstrap legge questi valori per body, titoli e link */
+  --bs-body-bg: var(--dark-bg);
+  --bs-body-color: var(--dark-text);
+  --bs-emphasis-color: var(--dark-text);
+  --bs-heading-color: var(--dark-text);
+  --bs-border-color: var(--dark-line);
+}
+
+html,
+body {
+  background-color: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+/* Classe di Bootstrap usata su link di card e icone del footer */
+.text-dark {
+  color: var(--dark-text) !important;
+}
+
+/* Navbar: niente nero pieno nemmeno qui. Sulle pagine interne prende il tono
+   della pagina con un filo sotto per staccarla; in home resta trasparente
+   sopra la foto e diventa scura solo quando si scrolla */
+.custom-navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body:not(:has(.hero-image)) .custom-navbar,
+.custom-navbar.scrolled {
+  background: rgba(20, 20, 20, 0.88) !important;
+}
+
+/* ---------- Home ---------- */
+.project-desc {
+  color: var(--dark-muted);
+}
+
+/* Pulsante "More Projects" e simili: contorno chiaro, pieno chiaro in hover */
+.btn-outline-black {
+  color: var(--dark-text);
+  border-color: var(--dark-text);
+}
+
+.btn-outline-black:hover,
+.btn-outline-black:active {
+  background: var(--dark-text) !important;
+  color: var(--dark-bg) !important;
+}
+
+.btn-outline-black:focus {
+  border-color: var(--dark-text) !important;
+}
+
+#more-projects-btn:disabled {
+  color: #555;
+  border-color: #333;
+}
+
+/* ---------- About ---------- */
+.about-text-col p,
+.about-contact a,
+.contact-item {
+  color: var(--dark-muted) !important;
+}
+
+.contact-title {
+  color: var(--dark-text) !important;
+}
+
+.btn-follow-instagram {
+  background: var(--dark-text);
+  border-color: var(--dark-text);
+  color: var(--dark-bg);
+}
+
+.btn-follow-instagram:hover {
+  background: transparent;
+  color: var(--dark-text);
+}
+
+.extra {
+  color: var(--dark-muted);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top-color: var(--dark-line);
+}
+
+.footer-link,
+.footer-sections .footer-link.bold,
+.footer-links a,
+.footer-contact a {
+  color: var(--dark-text) !important;
+}
+
+.footer-sub,
+.footer-bottom a,
+.footer-bottom p {
+  color: var(--dark-muted) !important;
+}
+
+/* Logo nero del footer: diventa bianco */
+footer img[src*="logo_nero"] {
+  filter: invert(1);
+}
+
+/* ---------- Pagina 404 ---------- */
+.notfound-text {
+  color: var(--dark-muted);
+}
+
+/* ---------- Privacy e Cookie policy ---------- */
+.privacy-doc h2,
+.cookie-doc h2,
+.privacy-doc h3,
+.cookie-doc h3,
+.privacy-doc h4,
+.cookie-doc h4,
+.privacy-doc a,
+.cookie-doc a {
+  color: var(--dark-text);
+}
+
+.privacy-doc a:hover,
+.cookie-doc a:hover {
+  color: var(--dark-muted);
+}
+
+.privacy-doc p,
+.privacy-doc address,
+.privacy-doc li,
+.cookie-doc p,
+.cookie-doc address,
+.cookie-doc li {
+  color: var(--dark-muted);
+}
+
+.privacy-doc .privacy-updated,
+.cookie-doc .cookie-updated {
+  color: #808080;
+  border-bottom-color: var(--dark-line);
+}
+
+/* ---------- Grana leggera su tutto il sito ----------
+   Rumore come la grana della pellicola, quasi impercettibile. Fermo (non
+   animato) e generato dal codice: nessun file da scaricare, nessun calcolo
+   continuo. Sta sopra le pagine ma sotto la lightbox (le foto aperte restano
+   pulite) e sotto il cursore; non intercetta i clic. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}

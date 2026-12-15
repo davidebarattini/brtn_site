@@ -109,6 +109,14 @@
           indicatorHidden = hide;
           scrollIndicator.style.opacity = hide ? "0" : "1";
           scrollIndicator.style.pointerEvents = hide ? "none" : "auto";
+          // Tornando su l'animazione della linea riparte da capo: mentre era
+          // nascosta il browser può averla messa in pausa e non riprenderla
+          const fill = scrollIndicator.querySelector(".scroll-indicator-fill");
+          if (!hide && fill) {
+            fill.style.animation = "none";
+            void fill.offsetWidth; // forza il ricalcolo prima di ripartire
+            fill.style.animation = "";
+          }
         }
       }
     }

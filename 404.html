@@ -22,6 +22,9 @@
 
   <!-- CSS custom (stesso della home) -->
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/categories.css">
+  <!-- Versione scura: togliere questa riga per tornare al chiaro -->
+  <link rel="stylesheet" href="/dark.css">
 </head>
 <body class="notfound-page">
 
@@ -92,43 +95,23 @@
   </div>
 </main>
 
-<!-- Sezione Category Cards -->
-<section class="category-section">
+<!-- Linea sottile tra il contenuto e le categorie -->
+<div class="container container-custom"><hr class="section-divider"></div>
+
+<!-- Action / People / Places: lista con foto che segue il cursore -->
+<section class="cat-list-section">
   <div class="container container-custom">
-    <div class="row ">
-      <!-- Prima card -->
-      <div class="col-12 col-md-4 spaziocard">
-        <a href="/action.html" class="category-card d-block text-white text-decoration-none">
-          <div class="category-img1 position-relative">
-            <img loading="lazy" src="/img/cards/action.jpg" alt="Mountain biker jumping – Action photography by Davide Barattini" class="img-fluid">
-            <div class="overlay1"></div>
-            <h3 class="category-title position-absolute top-50 start-50 translate-middle">ACTION</h3>
-          </div>
-        </a>
-      </div>
-
-      <!-- Seconda card -->
-      <div class="col-12 col-md-4 spaziocard">
-        <a href="/People.html" class="category-card d-block text-white text-decoration-none">
-          <div class="category-img2 position-relative">
-            <img loading="lazy" src="/img/cards/people.jpg" alt="Fashion portrait with a woven bag – People photography by Davide Barattini" class="img-fluid">
-            <div class="overlay1"></div>
-            <h3 class="category-title position-absolute top-50 start-50 translate-middle">PEOPLE</h3>
-          </div>
-        </a>
-      </div>
-
-      <!-- Terza card -->
-      <div class="col-12 col-md-4 spaziocard">
-        <a href="/Places.html" class="category-card d-block text-white text-decoration-none">
-          <div class="category-img3 position-relative">
-            <img loading="lazy" src="/img/cards/places.jpg" alt="Pine forest in the fog – Places photography by Davide Barattini" class="img-fluid">
-            <div class="overlay1"></div>
-            <h3 class="category-title position-absolute top-50 start-50 translate-middle">PLACES</h3>
-          </div>
-        </a>
-      </div>
-    </div>
+    <h2 class="section-title cat-list-title">Some shots</h2>
+    <ul class="cat-list cat-list-under-title">
+      <li><a href="/action.html" data-cat="action"><span class="cat-word">Action</span><img class="cat-thumb" src="/img/cards/thumb-action.jpg" alt="" loading="lazy"></a></li>
+      <li><a href="/People.html" data-cat="people"><span class="cat-word">People</span><img class="cat-thumb" src="/img/cards/thumb-people.jpg" alt="" loading="lazy"></a></li>
+      <li><a href="/Places.html" data-cat="places"><span class="cat-word">Places</span><img class="cat-thumb" src="/img/cards/thumb-places.jpg" alt="" loading="lazy"></a></li>
+    </ul>
+  </div>
+  <div class="cat-float" aria-hidden="true">
+    <img src="/img/cards/action.jpg" alt="" data-cat="action" loading="lazy">
+    <img src="/img/cards/people.jpg" alt="" data-cat="people" loading="lazy">
+    <img src="/img/cards/places.jpg" alt="" data-cat="places" loading="lazy">
   </div>
 </section>
 
@@ -195,5 +178,7 @@
 
   <script src="/site-nav.js"></script>
   <script src="/scroll-reveal.js"></script>
+  <script src="/categories.js"></script>
+  <script src="/cursor.js"></script>
 </body>
 </html>

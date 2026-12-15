@@ -1,0 +1,155 @@
+/* ---------------- Action / People / Places: lista con foto che segue il cursore ----------------
+   Parole in regular, tutte grigie; quella sotto il mouse diventa piena.
+   La foto della categoria compare centrata sul cursore e lo segue: sta sopra
+   le parole grigie ma sotto quella attiva, che resta leggibile sulla foto. */
+
+/* Linea sottile tra la sezione sopra e la lista */
+.section-divider {
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.15;
+  /* Linea al centro, a 48px dai progetti e 48px da "Some shots": la stessa
+     distanza che c'è tra il titolo "Projects" e i progetti. */
+  margin: 48px 0 0;
+}
+
+/* Nelle altre pagine la galleria (o le info del progetto) finisce con un
+   margine grande: con la lista sotto lo si toglie, così la linea sta a 48px
+   dal contenuto come in home */
+body:has(.cat-list-section) .action-section .masonry,
+body:has(.cat-list-section) .project-grid,
+body:has(.cat-list-section) .project-info-only {
+  margin-bottom: 0;
+}
+
+.cat-list-section {
+  padding: 48px 0 150px;
+}
+
+.cat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cat-list a {
+  position: relative;
+  display: block;
+  padding: 10px 0;
+  border-top: 1px solid rgba(127, 127, 127, 0.25);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cat-list li:last-child a {
+  border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.cat-list .cat-word {
+  display: inline-block;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.15;
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+}
+
+/* Parola attiva: piena e sopra la foto */
+.cat-list a:hover .cat-word,
+.cat-list a:focus-visible .cat-word {
+  position: relative;
+  z-index: 3;
+  opacity: 1;
+}
+
+/* Foto che segue il cursore */
+.cat-float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 260px;
+  aspect-ratio: 4 / 5;
+  margin: calc(-260px * 5 / 8) 0 0 -130px; /* centrata sul cursore */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: transform;
+}
+
+.cat-float.is-visible {
+  opacity: 1;
+}
+
+.cat-float img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-float img.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* Senza mouse (telefono, tablet): niente foto che segue, parole piene */
+@media (hover: none), (pointer: coarse) {
+  .cat-float {
+    display: none;
+  }
+
+  .cat-list .cat-word {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 576px) {
+  .cat-list-section {
+    padding: 48px 0 80px;
+  }
+}
+
+/* Titolo grande (stesso stile di "Projects"): regular come gli altri titoli */
+.cat-list-title {
+  font-size: 3.5rem; /* come "Projects" (in style.css), anche nelle altre pagine */
+  font-weight: 400;
+  text-align: left;
+}
+
+.cat-list-under-title {
+  margin-top: 48px; /* stessa distanza misurata tra "Projects" e la prima immagine */
+}
+
+@media (max-width: 576px) {
+  .cat-list-title {
+    font-size: 28px; /* come "About me" e gli altri titoli su mobile */
+  }
+}
+
+/* Miniatura della categoria a fine riga: solo su tablet e mobile, dove la
+   foto che segue il cursore non c'è. Rettangolare 3:2 come le foto. */
+.cat-thumb {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .cat-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .cat-thumb {
+    display: block;
+    flex: 0 0 auto;
+    width: 84px;
+    height: 56px;
+    object-fit: cover;
+  }
+}

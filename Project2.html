@@ -38,6 +38,11 @@
   <!-- CSS personalizzato -->
   <link rel="stylesheet" href="Project2.css">
   <link rel="stylesheet" href="lightbox.css">
+  <link rel="stylesheet" href="categories.css">
+  <!-- Versione scura: togliere questa riga per tornare al chiaro -->
+  <link rel="stylesheet" href="dark.css">
+  <!-- Animazione di entrata della pagina (nell'head per evitare il lampeggio) -->
+  <script src="project-enter.js"></script>
 </head>
 
 <body class="gallery-page">
@@ -99,9 +104,7 @@
 
   <!-- Titolo -->
   <div class="container container-custom">
-    <a class="back-link" href="index.html" aria-label="Go back">
-      <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="31" y1="8" x2="1" y2="8"/><polyline points="8 1 1 8 8 15"/></svg>
-    </a>
+    <a class="back-link" href="index.html"><span class="back-link-text">Return</span></a>
     <h1 class="page-title">Garpez Racing - Madesimo Bike Park</h1>
   <div class="row">
       <div class="col-12 col-lg-7">
@@ -142,43 +145,23 @@
 
 
 
-<!-- Sezione Category Cards -->
-<section class="category-section">
+<!-- Linea sottile tra il contenuto e le categorie -->
+<div class="container container-custom"><hr class="section-divider"></div>
+
+<!-- Action / People / Places: lista con foto che segue il cursore -->
+<section class="cat-list-section">
   <div class="container container-custom">
-    <div class="row ">
-      <!-- Prima card -->
-      <div class="col-12 col-md-4 spaziocard">
-        <a href="action.html" class="category-card d-block text-white text-decoration-none">
-          <div class="category-img1 position-relative">
-            <img loading="lazy" src="img/cards/action.jpg" alt="Mountain biker jumping – Action photography by Davide Barattini" class="img-fluid">
-            <div class="overlay1"></div>
-            <h3 class="category-title position-absolute top-50 start-50 translate-middle">ACTION</h3>
-          </div>
-        </a>
-      </div>
-
-      <!-- Seconda card -->
-      <div class="col-12 col-md-4 spaziocard">
-        <a href="People.html" class="category-card d-block text-white text-decoration-none">
-          <div class="category-img2 position-relative">
-            <img loading="lazy" src="img/cards/people.jpg" alt="Fashion portrait with a woven bag – People photography by Davide Barattini" class="img-fluid">
-            <div class="overlay1"></div>
-            <h3 class="category-title position-absolute top-50 start-50 translate-middle">PEOPLE</h3>
-          </div>
-        </a>
-      </div>
-
-      <!-- Terza card -->
-      <div class="col-12 col-md-4 spaziocard">
-        <a href="Places.html" class="category-card d-block text-white text-decoration-none">
-          <div class="category-img3 position-relative">
-            <img loading="lazy" src="img/cards/places.jpg" alt="Pine forest in the fog – Places photography by Davide Barattini" class="img-fluid">
-            <div class="overlay1"></div>
-            <h3 class="category-title position-absolute top-50 start-50 translate-middle">PLACES</h3>
-          </div>
-        </a>
-      </div>
-    </div>
+    <h2 class="section-title cat-list-title">Some shots</h2>
+    <ul class="cat-list cat-list-under-title">
+      <li><a href="action.html" data-cat="action"><span class="cat-word">Action</span><img class="cat-thumb" src="img/cards/thumb-action.jpg" alt="" loading="lazy"></a></li>
+      <li><a href="People.html" data-cat="people"><span class="cat-word">People</span><img class="cat-thumb" src="img/cards/thumb-people.jpg" alt="" loading="lazy"></a></li>
+      <li><a href="Places.html" data-cat="places"><span class="cat-word">Places</span><img class="cat-thumb" src="img/cards/thumb-places.jpg" alt="" loading="lazy"></a></li>
+    </ul>
+  </div>
+  <div class="cat-float" aria-hidden="true">
+    <img src="img/cards/action.jpg" alt="" data-cat="action" loading="lazy">
+    <img src="img/cards/people.jpg" alt="" data-cat="people" loading="lazy">
+    <img src="img/cards/places.jpg" alt="" data-cat="places" loading="lazy">
   </div>
 </section>
 
@@ -246,12 +229,8 @@
     <img class="lightbox-img" src="" alt="">
     <figcaption class="lightbox-caption">Photo by Davide Barattini</figcaption>
   </figure>
-  <button class="prev" aria-label="Previous photo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 4 7 12 15 20"/></svg>
-  </button>
-  <button class="next" aria-label="Next photo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 4 17 12 9 20"/></svg>
-  </button>
+  <button class="prev" aria-label="Previous photo"><span class="lb-nav-text">Previous</span><svg class="lb-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 4 7 12 15 20"/></svg></button>
+  <button class="next" aria-label="Next photo"><span class="lb-nav-text">Next</span><svg class="lb-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 4 17 12 9 20"/></svg></button>
 </div>
 
 
@@ -259,5 +238,7 @@
   <script src="gallery-order.js"></script>
   <script src="project-gallery-render.js"></script>
   <script src="gallery-lightbox.js"></script>
+  <script src="categories.js"></script>
+  <script src="cursor.js"></script>
 </body>
 </html>

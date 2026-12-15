@@ -91,13 +91,12 @@
 
   <!-- CSS custom -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="categories.css">
+  <!-- Versione scura: togliere questa riga per tornare al chiaro -->
+  <link rel="stylesheet" href="dark.css">
 </head>
 <body>
   
-  <!-- Splash screen -->
-<div id="splash-screen">
-  <img src="img/logo_nero.png" alt="brtn.visuals – Davide Barattini" class="splash-logo">
-</div>
 
 
 
@@ -159,7 +158,7 @@
   <div class="hero-overlay d-flex align-items-center">
     <div class="container container-custom">
       <div class="hero-text text-white">
-        <h1 class="fw-bold">Hi, I’m Davide.<br>Let’s create together.</h1>
+        <h1>Hi, I’m Davide.<br>Let’s create together.</h1>
         <div class="mt-4 d-flex">
           <a href="About.html" class="btn btn-outline-custom me-3">About</a>
           <a href="mailto:brtn.visuals@gmail.com" class="btn btn-dark-custom">Contact me!</a>
@@ -168,8 +167,8 @@
     </div>
 
     <!-- freccia scroll -->
-    <div class="scroll-indicator">
-      <img src="img/arrow.png" alt="Scroll down">
+    <div class="scroll-indicator" role="button" tabindex="0" aria-label="Scroll down">
+      <span class="scroll-indicator-line"><span class="scroll-indicator-fill"></span></span>
     </div>
   </div>
 </header>
@@ -184,10 +183,12 @@
     <!-- Griglia progetti -->
     <div class="row g-4">
       <!-- Ironman 70.3 - Cervia -->
-      <div class="col-12 col-md-6 col-lg-4">
+      <div class="col-12 col-md-6">
         <a href="Project6.html" class="text-decoration-none text-dark">
         <div class="project-card">
           <img loading="lazy" src="img/cards/ironman-cervia.jpg" alt="Ironman 70.3 - Cervia" class="img-fluid project-image">
+          <!-- Anteprima video in hover (solo desktop): si scarica al primo passaggio del mouse -->
+          <video class="project-preview" data-src="img/Ironman_Cervia/Anteprima_Ironman.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <h3 class="project-title">Ironman 70.3 - Cervia</h3>
           <p class="project-desc">
             I followed the athlete Vad throughout the entire race, from the swim to the bike to the run, filming every stage. A video that captures the effort, determination and emotion of taking on one of the most demanding triathlons, all the way to the finish&nbsp;line.
@@ -197,7 +198,7 @@
       </div>
 
       <!-- WRC Alghero - Sardinia -->
-      <div class="col-12 col-md-6 col-lg-4">
+      <div class="col-12 col-md-6">
         <a href="Project7.html" class="text-decoration-none text-dark">
         <div class="project-card">
           <img loading="lazy" src="img/cards/wrc-sardegna.jpg" alt="WRC Alghero - Sardinia" class="img-fluid project-image">
@@ -210,7 +211,7 @@
       </div>
 
       <!-- Primo progetto -->
-      <div class="col-12 col-md-6 col-lg-4">
+      <div class="col-12 col-md-6">
         <a href="Project1.html" class="text-decoration-none text-dark">
         <div class="project-card">
           <img loading="lazy" src="img/cards/avoriaz.jpg" alt="Garpez Racing - Avoriaz Bike Park" class="img-fluid project-image">
@@ -223,7 +224,7 @@
       </div>
 
       <!-- Secondo progetto -->
-      <div class="col-12 col-md-6 col-lg-4">
+      <div class="col-12 col-md-6">
         <a href="Project4.html" class="text-decoration-none text-dark">
         <div class="project-card">
           <img loading="lazy" src="img/cards/trofeo-villa-deste.jpg" alt="Trofeo Villa d'Este ACI Como 2025" class="img-fluid project-image">
@@ -236,7 +237,7 @@
       </div>
 
       <!-- Terzo progetto -->
-      <div class="col-12 col-md-6 col-lg-4">
+      <div class="col-12 col-md-6">
         <a href="Project3.html" class="text-decoration-none text-dark">
         <div class="project-card">
           <img loading="lazy" src="img/cards/studio-milan.jpg" alt="Studio Photography - Milan" class="img-fluid project-image">
@@ -249,7 +250,7 @@
       </div>
 
       <!-- Quarto progetto -->
-      <div class="col-12 col-md-6 col-lg-4">
+      <div class="col-12 col-md-6">
         <a href="Project2.html" class="text-decoration-none text-dark">
         <div class="project-card">
           <img loading="lazy" src="img/cards/madesimo.jpg" alt="Garpez Racing - Madesimo Bike Park" class="img-fluid project-image">
@@ -260,67 +261,30 @@
         </div>
         </a>
       </div>
-
-      <!-- Quinto progetto (Nascosto inizialmente) -->
-      <div class="col-12 col-md-6 col-lg-4 d-none hidden-project offline">
-        <div class="text-decoration-none text-dark">
-          <div class="project-card">
-            <img loading="lazy" src="img/cards/constructed-views.jpg" alt="Constructed Views - Swiss" class="img-fluid project-image">
-            <h3 class="project-title">Constructed Views - Swiss</h3>
-            <p class="project-desc">
-              A one-week university project set in the abandoned Saceba cement factory, resulting in a black and white triptych. The work interprets the industrial space through composition, contrast and structured visual perspectives.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Pulsante More Projects -->
-    <div class="text-center">
-    <button id="more-projects-btn" class="btn btn-outline-black">More Projects</button>
     </div>
   </div>
 </section>
 
-<!-- Sezione Category Cards -->
-<section class="category-section">
+<!-- Linea sottile tra i progetti e le categorie -->
+<div class="container container-custom divider-after-cards"><hr class="section-divider"></div>
+
+<!-- Action / People / Places: lista con foto che segue il cursore -->
+<section class="cat-list-section">
   <div class="container container-custom">
-    <div class="row ">
-      <!-- Prima card -->
-      <div class="col-12 col-md-4 spaziocard">
-        <a href="action.html" class="category-card d-block text-white text-decoration-none">
-          <div class="category-img1 position-relative">
-            <img loading="lazy" src="img/cards/action.jpg" alt="Mountain biker jumping – Action photography by Davide Barattini" class="img-fluid">
-            <div class="overlay1"></div>
-            <h3 class="category-title position-absolute top-50 start-50 translate-middle">ACTION</h3>
-          </div>
-        </a>
-      </div>
-
-      <!-- Seconda card -->
-      <div class="col-12 col-md-4 spaziocard">
-        <a href="People.html" class="category-card d-block text-white text-decoration-none">
-          <div class="category-img2 position-relative">
-            <img loading="lazy" src="img/cards/people.jpg" alt="Fashion portrait with a woven bag – People photography by Davide Barattini" class="img-fluid">
-            <div class="overlay1"></div>
-            <h3 class="category-title position-absolute top-50 start-50 translate-middle">PEOPLE</h3>
-          </div>
-        </a>
-      </div>
-
-      <!-- Terza card -->
-      <div class="col-12 col-md-4 spaziocard">
-        <a href="Places.html" class="category-card d-block text-white text-decoration-none">
-          <div class="category-img3 position-relative">
-            <img loading="lazy" src="img/cards/places.jpg" alt="Pine forest in the fog – Places photography by Davide Barattini" class="img-fluid">
-            <div class="overlay1"></div>
-            <h3 class="category-title position-absolute top-50 start-50 translate-middle">PLACES</h3>
-          </div>
-        </a>
-      </div>
-    </div>
+    <h2 class="section-title cat-list-title">Some shots</h2>
+    <ul class="cat-list cat-list-under-title">
+      <li><a href="action.html" data-cat="action"><span class="cat-word">Action</span><img class="cat-thumb" src="img/cards/thumb-action.jpg" alt="" loading="lazy"></a></li>
+      <li><a href="People.html" data-cat="people"><span class="cat-word">People</span><img class="cat-thumb" src="img/cards/thumb-people.jpg" alt="" loading="lazy"></a></li>
+      <li><a href="Places.html" data-cat="places"><span class="cat-word">Places</span><img class="cat-thumb" src="img/cards/thumb-places.jpg" alt="" loading="lazy"></a></li>
+    </ul>
+  </div>
+  <div class="cat-float" aria-hidden="true">
+    <img src="img/cards/action.jpg" alt="" data-cat="action" loading="lazy">
+    <img src="img/cards/people.jpg" alt="" data-cat="people" loading="lazy">
+    <img src="img/cards/places.jpg" alt="" data-cat="places" loading="lazy">
   </div>
 </section>
+
 
 
 
@@ -384,5 +348,8 @@
   <script src="site-nav.js"></script>
   <script src="scroll-reveal.js"></script>
   <script src="animation.js"></script>
+  <script src="cursor.js"></script>
+  <script src="hero-title.js"></script>
+  <script src="categories.js"></script>
 </body>
 </html>

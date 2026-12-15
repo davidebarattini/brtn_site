@@ -1,6 +1,11 @@
 
+/* Niente scroll orizzontale. "clip" e non "hidden": con hidden su html e body
+   Safari (iPhone) trasforma la pagina in un contenitore di scroll interno e a
+   volte all'inizio lo scroll col dito non parte. I browser molto vecchi che
+   non conoscono "clip" usano la riga sopra. */
 html, body {
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Container globale */
@@ -99,7 +104,7 @@ html, body {
 /* Descrizione sotto il titolo: stessa posizione e stesso testo della
    descrizione dei progetti (.project-subtitle in Project1/2.css) */
 .page-title.has-intro {
-  margin-bottom: 32px;
+  margin-bottom: 16px; /* titolo vicino alla descrizione */
 }
 
 .page-intro {
@@ -114,13 +119,13 @@ html, body {
 
 @media (max-width: 992px) {
   .page-title.has-intro {
-    margin-bottom: 60px;
+    margin-bottom: 16px;
   }
 }
 
 @media (max-width: 576px) {
   .page-title.has-intro {
-    margin-bottom: 20px; /* metà dello spazio tra titolo e descrizione */
+    margin-bottom: 12px;
   }
 
   .page-intro {
@@ -133,6 +138,7 @@ html, body {
 .action-section .masonry {
   margin-bottom: 150px;
   overflow-x: hidden;
+  overflow-x: clip; /* come sopra: non crea un contenitore di scroll */
 }
 
 /* Ogni immagine ha un wrapper con aspect-ratio → altezza proporzionale alla colonna */
@@ -1199,4 +1205,88 @@ footer {
   height: 1em;
   vertical-align: -0.125em;
   flex-shrink: 0;
+}
+
+/* Titoli in regular in tutto il sito (anche voci grandi e titoletti del menu
+   hamburger). Restano in grassetto solo etichette e parole evidenziate nei
+   testi (strong, "Date:", "Contact info:") e le voci del footer. */
+h1, h2, h3, h4, h5, h6,
+.section-title,
+.page-title,
+.page-title2,
+.project-title,
+.category-title,
+.notfound-title,
+.notfound-code,
+.privacy-doc h2, .privacy-doc h3, .privacy-doc h4,
+.cookie-doc h2, .cookie-doc h3, .cookie-doc h4,
+.mobile-menu ul.mobile-nav a,
+.mobile-menu .menu-label,
+.menu-col-title {
+  font-weight: 400;
+}
+
+/* Card Action / People / Places: in hover una linea si disegna sotto il
+   titolo da sinistra, come i titoli dei progetti in home e le voci del menu */
+.category-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.category-card:hover .category-title::after {
+  transform: scaleX(1);
+}
+
+/* Indietro: la scritta "Return" al posto della freccia. Alta quanto la freccia
+   di prima (16px), così il titolo non si sposta; in hover diventa piena e una
+   linea si disegna da sinistra, come i titoli dei progetti e le voci del menu */
+.back-link,
+.back-link:hover {
+  text-decoration: none; /* niente sottolineatura standard dei link: c'è la linea animata */
+}
+
+.back-link:hover {
+  transform: none;
+}
+
+.back-link-text {
+  position: relative;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+
+.back-link-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.back-link:hover .back-link-text::after,
+.back-link:focus-visible .back-link-text::after {
+  transform: scaleX(1);
+}
+
+/* Footer: voci in regular come tutti i titoli del sito (desktop e mobile) */
+.footer-link,
+.footer-sections .footer-link.bold,
+.footer-links a,
+.footer-contact a {
+  font-weight: 400;
 }

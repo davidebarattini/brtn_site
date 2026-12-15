@@ -1113,3 +1113,68 @@ footer {
   vertical-align: -0.125em;
   flex-shrink: 0;
 }
+
+/* Titoli in regular in tutto il sito (anche voci grandi e titoletti del menu
+   hamburger). Restano in grassetto solo etichette e parole evidenziate nei
+   testi (strong, "Date:", "Contact info:") e le voci del footer. */
+h1, h2, h3, h4, h5, h6,
+.section-title,
+.page-title,
+.page-title2,
+.project-title,
+.category-title,
+.notfound-title,
+.notfound-code,
+.privacy-doc h2, .privacy-doc h3, .privacy-doc h4,
+.cookie-doc h2, .cookie-doc h3, .cookie-doc h4,
+.mobile-menu ul.mobile-nav a,
+.mobile-menu .menu-label,
+.menu-col-title {
+  font-weight: 400;
+}
+
+/* Indietro: la scritta "Return" al posto della freccia. Alta quanto la freccia
+   di prima (16px), così il titolo non si sposta; in hover diventa piena e una
+   linea si disegna da sinistra, come i titoli dei progetti e le voci del menu */
+.back-link,
+.back-link:hover {
+  text-decoration: none; /* niente sottolineatura standard dei link: c'è la linea animata */
+}
+
+.back-link:hover {
+  transform: none;
+}
+
+.back-link-text {
+  position: relative;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+
+.back-link-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.back-link:hover .back-link-text::after,
+.back-link:focus-visible .back-link-text::after {
+  transform: scaleX(1);
+}
+
+/* Footer: voci in regular come tutti i titoli del sito (desktop e mobile) */
+.footer-link,
+.footer-sections .footer-link.bold,
+.footer-links a,
+.footer-contact a {
+  font-weight: 400;
+}

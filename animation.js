@@ -87,7 +87,7 @@ if (hero) {
   }
 
   heroDivs[currentIndex].style.opacity = "1";
-  const firstSlideLoaded = loadSlide(currentIndex);
+  loadSlide(currentIndex);
 
   function startImageSlider() {
     let scale = 1;
@@ -139,54 +139,8 @@ if (hero) {
     if (zoomRafId !== null) cancelAnimationFrame(zoomRafId);
   });
 
-  // ---------------- Splash screen ----------------
-  // Parte subito (lo script è in fondo al body, il DOM è pronto) e si chiude
-  // appena è pronta la prima foto dell'hero: non aspetta più tutte le immagini
-  // della pagina. Su connessioni lente si chiude comunque dopo SPLASH_MAX_MS.
-  const SPLASH_MAX_MS = 2500;
-
-  (function runSplash() {
-    const splash = document.getElementById("splash-screen");
-
-    if (!splash) {
-      startImageSlider();
-      return;
-    }
-
-    let alreadyShown = false;
-    try {
-      alreadyShown = sessionStorage.getItem("splashShown") === "true";
-    } catch {
-      alreadyShown = false;
-    }
-
-    if (alreadyShown) {
-      splash.style.display = "none";
-      startImageSlider();
-      return;
-    }
-
-    splash.style.display = "flex";
-
-    let hidden = false;
-    function hideSplash() {
-      if (hidden) return;
-      hidden = true;
-      splash.style.opacity = "0";
-      setTimeout(() => {
-        splash.remove();
-        try {
-          sessionStorage.setItem("splashShown", "true");
-        } catch {
-          // Navigazione privata: lo splash ricomparirà, nessun problema
-        }
-        startImageSlider();
-      }, 650);
-    }
-
-    firstSlideLoaded.then(() => setTimeout(hideSplash, 300));
-    setTimeout(hideSplash, SPLASH_MAX_MS);
-  })();
+  // Lo slider dell'hero parte subito
+  startImageSlider();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -198,5 +152,42 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollIndicator.addEventListener("click", () => {
       targetSection.scrollIntoView({ behavior: "smooth" });
     });
+    // È un pulsante (role="button"): funziona anche con Invio e barra spaziatrice
+    scrollIndicator.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        targetSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
   }
 });
+
+// ---------------- Home: anteprima video delle card progetto ----------------
+// Su desktop, passando col mouse su una card con video parte una clip breve,
+// muta e in loop sopra la copertina. Il video si scarica solo al primo
+// passaggio del mouse; togliendo il mouse si ferma e torna la foto.
+(function () {
+  if (!window.matchMedia("(hover: hover) and (min-width: 993px)").matches) return;
+
+  document.querySelectorAll(".project-card .project-preview").forEach((video) => {
+    const card = video.closest(".project-card");
+    let leaveTimer = null;
+
+    video.addEventListener("playing", () => video.classList.add("is-playing"));
+
+    card.addEventListener("mouseenter", () => {
+      window.clearTimeout(leaveTimer);
+      if (!video.src) video.src = video.dataset.src;
+      video.play().catch(() => {});
+    });
+
+    card.addEventListener("mouseleave", () => {
+      video.classList.remove("is-playing");
+      // Ferma e riavvolge a dissolvenza finita
+      leaveTimer = window.setTimeout(() => {
+        video.pause();
+        video.currentTime = 0;
+      }, 500);
+    });
+  });
+})();

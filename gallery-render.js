@@ -132,7 +132,9 @@ async function renderGalleryFromJson() {
 
   let data;
   try {
-    const res = await fetch(`galleries/${encodeURIComponent(key)}.json`, { cache: "no-store" });
+    // "no-cache": ricontrolla col server ma usa la copia salvata se non è cambiata
+    // (più veloce di "no-store", che la riscaricava ogni volta)
+    const res = await fetch(`galleries/${encodeURIComponent(key)}.json`, { cache: "no-cache" });
     if (!res.ok) return;
     data = await res.json();
   } catch {
