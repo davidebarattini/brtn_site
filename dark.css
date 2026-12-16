@@ -170,3 +170,26 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
+
+/* ---------------- iPhone: safe area (barra di stato) ----------------
+   Con viewport-fit=cover la pagina passa sotto la barra di stato:
+   la navbar si allunga verso l'alto per coprirla, così non si vede
+   il sito che scorre sopra. Le pagine senza hero scendono della stessa
+   misura, quindi i contenuti restano dove erano. */
+.custom-navbar {
+  padding-top: calc(0.5rem + env(safe-area-inset-top, 0px));
+}
+
+body:not(:has(.hero-image)) {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.mobile-menu {
+  padding-top: calc(24px + env(safe-area-inset-top, 0px));
+}
+
+@media (max-width: 576px) {
+  .mobile-menu {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  }
+}
