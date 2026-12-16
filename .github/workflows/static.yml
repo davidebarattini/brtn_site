@@ -42,7 +42,7 @@ jobs:
       # La cache le conserva tra una pubblicazione e l'altra: la chiave cambia
       # appena cambia una foto o lo script, e allora si rifanno tutte.
       - name: Restore WebP versions
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: img/sizes
           key: webp-${{ hashFiles('img/**/*.jpg', 'img/**/*.jpeg', 'img/**/*.JPG', 'scripts/make-thumbs.sh') }}

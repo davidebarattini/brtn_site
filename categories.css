@@ -168,3 +168,54 @@ body:has(.cat-list-section) .project-info-only {
     object-fit: cover;
   }
 }
+
+/* ---------------- Comparsa di "Some shots" allo scroll ----------------
+   Le classi le mettono scroll-reveal.js (home) e project-enter.js (altre
+   pagine); 1100ms è la loro durata (DURATION, REVEAL_MS): va cambiata insieme.
+   Linee che si disegnano da sinistra a destra, con la curva della linea di
+   scroll della hero. Nella lista il bordo vero resta trasparente
+   finché la linea disegnata sopra non è completa, poi torna lui */
+.line-reveal .section-divider,
+.cat-list li.line-reveal a::before,
+.cat-list li.line-reveal:last-child a::after {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1100ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms);
+}
+.cat-list li.line-reveal a {
+  border-color: transparent;
+}
+.cat-list li.line-reveal a::before,
+.cat-list li.line-reveal:last-child a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: rgba(127, 127, 127, 0.25); /* come il bordo della lista */
+  pointer-events: none;
+}
+.cat-list li.line-reveal:last-child a::after {
+  top: auto;
+  bottom: -1px;
+}
+.line-reveal.is-visible .section-divider,
+.cat-list li.line-reveal.is-visible a::before,
+.cat-list li.line-reveal.is-visible:last-child a::after {
+  transform: scaleX(1);
+}
+
+/* Parola e miniatura: salgono mentre la linea si sta disegnando */
+.cat-list li.line-reveal .cat-word,
+.cat-list li.line-reveal .cat-thumb {
+  transition:
+    opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 250ms);
+}
+.cat-list li.line-reveal:not(.is-visible) .cat-word,
+.cat-list li.line-reveal:not(.is-visible) .cat-thumb {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}

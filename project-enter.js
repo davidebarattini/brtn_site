@@ -3,7 +3,8 @@
 // In alto: freccia, titolo e descrizione entrano da sinistra in dissolvenza,
 // la copertina dei progetti (foto o video) si allarga ai lati come uno schermo.
 // Sotto: foto della galleria, info del progetto, card e footer salgono in
-// dissolvenza quando entrano nello schermo, a cascata, come in home.
+// dissolvenza quando entrano nello schermo, a cascata, come in home. Anche
+// "Some shots" fa come in home: le linee si disegnano da sinistra a destra.
 // Va caricato nell'<head>: nasconde il contenuto prima che compaia (niente
 // lampeggio) e lo fa entrare appena la pagina è pronta.
 (function () {
@@ -76,7 +77,7 @@
                 el.classList.add("is-visible");
                 // A fine animazione l'elemento torna ai suoi stili (hover…)
                 window.setTimeout(() => {
-                  el.classList.remove("pe-reveal", "is-visible");
+                  el.classList.remove("pe-reveal", "line-reveal", "is-visible");
                   el.style.removeProperty("--reveal-delay");
                 }, REVEAL_MS + delay + 100);
               });
@@ -85,18 +86,48 @@
         )
       : null;
 
-  function reveal(elements) {
+  function reveal(elements, className = "pe-reveal") {
     if (!observer) return;
     elements.forEach((el) => {
-      el.classList.add("pe-reveal");
+      el.classList.add(className);
       observer.observe(el);
     });
+  }
+
+  // Quello che sta sotto la galleria: finché le foto non ci sono la pagina è
+  // corta e sarebbe già sullo schermo, quindi l'animazione partirebbe (e
+  // finirebbe) prima di arrivarci. Si nasconde subito ma si osserva dopo.
+  function revealAfterGallery() {
+    if (!observer) return;
+    const lines = [
+      ...Array.from(document.querySelectorAll(".section-divider"), (hr) => hr.parentElement),
+      ...document.querySelectorAll(".cat-list li"),
+    ];
+    // Il footer entra intero: l'ultima riga da sola non comparirebbe mai, a fine
+    // pagina non c'è più scroll per farla salire abbastanza
+    const blocks = [...document.querySelectorAll(".cat-list-title, footer :has(> .footer-bottom)")];
+    lines.forEach((el) => el.classList.add("line-reveal")); // stili in categories.css
+    blocks.forEach((el) => el.classList.add("pe-reveal"));
+
+    let observed = false;
+    const observe = () => {
+      if (observed) return;
+      observed = true;
+      [...lines, ...blocks].forEach((el) => observer.observe(el));
+    };
+    if (!document.querySelector("[data-gallery], [data-project-gallery]")) {
+      observe();
+      return;
+    }
+    document.addEventListener("gallery:rendered", observe, { once: true });
+    window.setTimeout(observe, 3000); // se la galleria non si carica
   }
 
   function start() {
     // Doppio frame: lo stato iniziale viene disegnato prima di partire
     requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add("pe-go")));
-    reveal(document.querySelectorAll(".project-info, .category-card, .cat-list li, .footer-top, .footer-bottom"));
+    reveal(document.querySelectorAll(".project-info, .category-card"));
+    revealAfterGallery();
   }
 
   // Le foto della galleria esistono solo dopo che project-gallery-render.js le
