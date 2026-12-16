@@ -40,7 +40,13 @@
       <image:loc>https://brtnvisuals.com/img/Action/08_Action.jpg</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://brtnvisuals.com/img/Action/09_DSC01498.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/11_Action.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://brtnvisuals.com/img/Action/12_DSC07248.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/13_Action.jpg</image:loc>
@@ -50,9 +56,6 @@
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/15_Action.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Action/16_Action.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/17_Action.jpg</image:loc>
@@ -65,12 +68,6 @@
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/20_Action.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Action/DSC01498.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Action/DSC07248.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -300,12 +297,6 @@
       <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/03_Trofeo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/04_Trofeo.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/05_Trofeo.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/06_Trofeo.jpg</image:loc>
     </image:image>
     <image:image>
@@ -313,9 +304,6 @@
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/08_Trofeo.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/09_Trofeo.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/10_Trofeo.jpg</image:loc>
@@ -330,7 +318,7 @@
       <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/13_Trofeo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/14_Trofeo.jpg</image:loc>
+      <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/15_Trofeo.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/16_Trofeo.jpg</image:loc>
@@ -349,12 +337,6 @@
     </image:image>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/21_Trofeo.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/22_Trofeo.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://brtnvisuals.com/img/Trofeo_Villa_d%27Este/23_Trofeo.jpg</image:loc>
     </image:image>
   </url>
   <url>
