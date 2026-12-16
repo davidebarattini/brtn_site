@@ -69,18 +69,43 @@
   title.textContent = "";
   const visual = document.createElement("span");
   visual.setAttribute("aria-hidden", "true");
-  visual.appendChild(splitLetters("Hi, I’m Davide."));
-  visual.appendChild(document.createElement("br"));
-  visual.appendChild(splitLetters("Let’s "));
+  // Ogni riga sta in un suo contenitore: nell'entrata salgono a cascata
+  const addLine = () => {
+    const line = document.createElement("span");
+    line.className = "hero-line";
+    visual.appendChild(line);
+    return line;
+  };
+  addLine().appendChild(splitLetters("Hi, I’m Davide."));
+  const secondLine = addLine();
+  secondLine.appendChild(splitLetters("Let’s "));
   const word = document.createElement("span");
   word.className = "hero-word";
   const inner = document.createElement("span");
   inner.className = "hero-word-inner";
   inner.appendChild(splitLetters(WORDS[0]));
   word.appendChild(inner);
-  visual.appendChild(word);
-  visual.appendChild(splitLetters(" together."));
+  secondLine.appendChild(word);
+  secondLine.appendChild(splitLetters(" together."));
   title.appendChild(visual);
+
+  // ---------- Entrata all'apertura del sito ----------
+  // La classe "intro" la mette lo script in cima a index.html, gli stili sono
+  // in style.css. Alla fine si tolgono le classi e tutto torna ai suoi stili.
+  const html = document.documentElement;
+  let introMs = 0;
+  if (html.classList.contains("intro")) {
+    introMs = 1500; // durata + ritardo dell'ultimo elemento (style.css)
+    // Doppio frame: lo stato iniziale viene disegnato prima di partire
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        html.classList.add("intro-go");
+        window.setTimeout(() => {
+          html.classList.remove("intro", "intro-go");
+        }, introMs);
+      })
+    );
+  }
 
   // ---------- Parola che cambia ----------
   if (!reduceMotion) {
@@ -96,7 +121,7 @@
     };
     word.style.width = `${measure(WORDS[0])}px`;
 
-    window.setInterval(() => {
+    const switchWord = () => {
       if (document.hidden) return;
       index = (index + 1) % WORDS.length;
       const next = WORDS[index];
@@ -114,7 +139,9 @@
           requestAnimationFrame(() => inner.classList.remove("is-in-start"))
         );
       }, 400);
-    }, WORD_MS);
+    };
+    // La prima parola cambia a entrata finita
+    window.setTimeout(() => window.setInterval(switchWord, WORD_MS), introMs);
 
     // Al ridimensionamento la larghezza della parola va rimisurata
     window.addEventListener("resize", () => {

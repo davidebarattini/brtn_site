@@ -105,8 +105,11 @@ if (hero) {
     return slideLoads[index];
   }
 
-  heroDivs[currentIndex].style.opacity = "1";
-  loadSlide(currentIndex);
+  // La prima foto emerge in dissolvenza quando è scaricata, non di scatto
+  loadSlide(0).then(() => {
+    if (currentIndex !== 0) return; // connessione lenta: la slide è già cambiata
+    heroDivs[0].style.opacity = "1";
+  });
 
   function startImageSlider() {
     let scale = 1;

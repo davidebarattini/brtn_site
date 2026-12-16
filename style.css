@@ -41,7 +41,7 @@
 
 /* Hero Image */
 .hero-image {
-  background-color: #111;
+  background-color: var(--bs-body-bg, #111); /* si vede finché la foto non è pronta */
   background-size: cover;
   background-position: center;
   height: 100vh;
@@ -1491,4 +1491,51 @@ h1, h2, h3, h4, h5, h6,
 .footer-links a,
 .footer-contact a {
   font-weight: 400;
+}
+
+/* ---------------- Home: entrata all'apertura del sito ----------------
+   html.intro     stato iniziale (script in cima a index.html)
+   html.intro-go  partenza, in hero-title.js; a fine entrata le classi spariscono
+   La foto emerge in dissolvenza appena è scaricata (animation.js). Le due righe
+   del titolo e i due pulsanti salgono a cascata come le card dei progetti:
+   stessi 48px, durata, curva e distacco di scroll-reveal.js. */
+.hero-line {
+  display: block;
+}
+
+html.intro .hero-text h1,
+html.intro .hero-text .btn,
+html.intro .custom-navbar > .container,
+html.intro .scroll-indicator-line {
+  opacity: 0;
+}
+
+html.intro.intro-go .hero-text h1 {
+  opacity: 1;
+}
+
+html.intro .hero-line,
+html.intro .hero-text .btn {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+}
+
+html.intro.intro-go .hero-line,
+html.intro.intro-go .hero-text .btn {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.intro.intro-go .hero-line + .hero-line { transition-delay: 90ms; }
+html.intro.intro-go .hero-text .btn { transition-delay: 180ms; }
+html.intro.intro-go .hero-text .btn + .btn { transition-delay: 270ms; }
+
+/* Logo, menu e linea di scroll: solo dissolvenza, insieme alla foto */
+html.intro.intro-go .custom-navbar > .container,
+html.intro.intro-go .scroll-indicator-line {
+  opacity: 1;
+  transition: opacity 1s ease;
 }
