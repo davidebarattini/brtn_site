@@ -164,8 +164,13 @@ footer img[src*="logo_nero"] {
    Rumore come la grana della pellicola, quasi impercettibile. Fermo (non
    animato) e generato dal codice: nessun file da scaricare, nessun calcolo
    continuo. Sta sopra le pagine ma sotto la lightbox (le foto aperte restano
-   pulite) e sotto il cursore; non intercetta i clic. */
-body::after {
+   pulite) e sotto il cursore; non intercetta i clic.
+   È un elemento vero (<div class="grain"> prima di </body>), non body::after:
+   Safari 26 su iPhone colora la zona della barra di stato con lo sfondo della
+   navbar fissa che trova in cima, e oltrepassa un livello fisso solo se è un
+   elemento a sé con opacità sotto 0.1 e pointer-events: none. Uno pseudo-
+   elemento conta come <body> e gli nasconde la navbar. Opacità sotto 0.1. */
+.grain {
   content: "";
   position: fixed;
   inset: 0;
@@ -197,21 +202,4 @@ body:not(:has(.hero-image)) {
   .mobile-menu {
     padding-top: calc(16px + env(safe-area-inset-top, 0px));
   }
-}
-
-/* Safari 26 su iPhone: quando si inizia a scrollare la barra in alto si
-   restringe ma la navbar fissa resta indietro di qualche frame, lasciando
-   una fascia dove si vede il sito. Questa estensione sopra la navbar, dello
-   stesso colore, riempie quella fascia; a navbar ferma sta fuori schermo. */
-.custom-navbar::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: 120px;
-  background: inherit;
-  -webkit-backdrop-filter: inherit;
-  backdrop-filter: inherit;
-  pointer-events: none;
 }
