@@ -1307,6 +1307,17 @@ footer {
   }
 }
 
+/* Su mobile una sola foto verticale a tutta larghezza */
+@media (max-width: 576px) {
+  .cover-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .cover-pair > picture:nth-child(n + 2) {
+    display: none;
+  }
+}
+
 .foto-wrapper .ratio img {
   width: 100%;
   height: 100%;
