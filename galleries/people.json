@@ -1,144 +1,420 @@
 {
   "title": "People",
-  "generatedAt": "2026-12-15T21:17:25.623Z",
+  "generatedAt": "2026-12-16T00:20:15.338Z",
   "images": [
     {
       "src": "img/People/01_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 1",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/01_People.jpg"
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/01_People-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/People/01_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/People/01_People-800.webp"
     },
     {
       "src": "img/People/02_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 2",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/02_People.jpg"
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/02_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/02_People-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/People/02_People-800.webp"
     },
     {
       "src": "img/People/03_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 3",
       "orientation": "landscape",
-      "thumb": "img/thumbs/People/03_People.jpg"
+      "width": 2048,
+      "height": 1160,
+      "webp": [
+        {
+          "src": "img/sizes/People/03_People-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/People/03_People-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/People/03_People-800.webp"
     },
     {
       "src": "img/People/04_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 4",
       "orientation": "landscape",
-      "thumb": "img/thumbs/People/04_People.jpg"
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/People/04_People-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/People/04_People-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/People/04_People-800.webp"
     },
     {
       "src": "img/People/05_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 5",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/05_People.jpg"
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/05_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/05_People-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/People/05_People-800.webp"
     },
     {
       "src": "img/People/06_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 6",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/06_People.jpg"
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/06_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/06_People-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/People/06_People-800.webp"
     },
     {
       "src": "img/People/07_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 7",
       "orientation": "landscape",
-      "thumb": "img/thumbs/People/07_People.jpg"
+      "width": 2048,
+      "height": 1366,
+      "webp": [
+        {
+          "src": "img/sizes/People/07_People-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/People/07_People-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/People/07_People-800.webp"
     },
     {
       "src": "img/People/08_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 8",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/08_People.jpg"
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/08_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/08_People-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/People/08_People-800.webp"
     },
     {
       "src": "img/People/09_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 9",
       "orientation": "landscape",
-      "thumb": "img/thumbs/People/09_People.jpg"
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/People/09_People-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/People/09_People-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/People/09_People-800.webp"
     },
     {
       "src": "img/People/10_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 10",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/10_People.jpg"
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/10_People-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/People/10_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/People/10_People-800.webp"
     },
     {
       "src": "img/People/11_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 11",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/11_People.jpg"
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/11_People-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/People/11_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/People/11_People-800.webp"
     },
     {
       "src": "img/People/12_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 12",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/12_People.jpg"
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/12_People-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/People/12_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/People/12_People-800.webp"
     },
     {
       "src": "img/People/13_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 13",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/13_People.jpg"
+      "width": 1667,
+      "height": 2500,
+      "webp": [
+        {
+          "src": "img/sizes/People/13_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/13_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/People/13_People-800.webp"
     },
     {
       "src": "img/People/14_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 14",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/14_People.jpg"
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/14_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/14_People-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/People/14_People-800.webp"
     },
     {
       "src": "img/People/15_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 15",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/15_People.jpg"
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/15_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/15_People-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/People/15_People-800.webp"
     },
     {
       "src": "img/People/16_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 16",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/16_People.jpg"
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/16_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/16_People-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/People/16_People-800.webp"
     },
     {
       "src": "img/People/17_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 17",
       "orientation": "landscape",
-      "thumb": "img/thumbs/People/17_People.jpg"
+      "width": 2048,
+      "height": 2026,
+      "webp": [
+        {
+          "src": "img/sizes/People/17_People-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/People/17_People-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/People/17_People-800.webp"
     },
     {
       "src": "img/People/18_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 18",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/18_People.jpg"
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/18_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/18_People-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/People/18_People-800.webp"
     },
     {
       "src": "img/People/19_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 19",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/19_People.jpg"
+      "width": 1667,
+      "height": 2500,
+      "webp": [
+        {
+          "src": "img/sizes/People/19_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/19_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/People/19_People-800.webp"
     },
     {
       "src": "img/People/20_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 20",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/20_People.jpg"
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/20_People-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/People/20_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/People/20_People-800.webp"
     },
     {
       "src": "img/People/21_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 21",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/21_People.jpg"
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/People/21_People-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/People/21_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/People/21_People-800.webp"
     },
     {
       "src": "img/People/22_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 22",
       "orientation": "landscape",
-      "thumb": "img/thumbs/People/22_People.jpg"
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/People/22_People-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/People/22_People-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/People/22_People-800.webp"
     },
     {
       "src": "img/People/23_People.jpg",
       "alt": "People and portrait photography by Davide Barattini (brtn.visuals) – photo 23",
       "orientation": "portrait",
-      "thumb": "img/thumbs/People/23_People.jpg"
+      "width": 1667,
+      "height": 2500,
+      "webp": [
+        {
+          "src": "img/sizes/People/23_People-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/People/23_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/People/23_People-800.webp"
     }
   ]
 }

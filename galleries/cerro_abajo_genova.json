@@ -1,71 +1,240 @@
 {
   "title": "Red Bull Genova Cerro Abajo",
-  "generatedAt": "2026-12-15T23:48:54.567Z",
+  "generatedAt": "2026-12-16T00:20:15.374Z",
   "images": [
     {
       "src": "img/Cerro_Abajo_Genova/2.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 1",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/2-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/2-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/2-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/3.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 2",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/3-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/3-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/3-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/4.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 3",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/4-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/4-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/4-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/5.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 4",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1366,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/5-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/5-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/5-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/6.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 5",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/6-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/6-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/6-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/7.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 6",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/7-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/7-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/7-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/8.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 7",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/8-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/8-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/8-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/9.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 8",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/9-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/9-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/9-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/10.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 9",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/10-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/10-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/10-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/11.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 10",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/11-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/11-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/11-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/12.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 11",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/12-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/12-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/12-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/13.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 12",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/13-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/13-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/13-800.webp"
     },
     {
       "src": "img/Cerro_Abajo_Genova/14.jpg",
       "alt": "Red Bull Cerro Abajo urban downhill in Genoa, photographed by Davide Barattini – photo 13",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/14-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Cerro_Abajo_Genova/14-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Cerro_Abajo_Genova/14-800.webp"
     }
   ]
 }

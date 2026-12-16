@@ -46,6 +46,14 @@
     const float = section.querySelector(".cat-float");
     if (!float) return;
     const imgs = Array.from(float.querySelectorAll("img"));
+    // Le foto della cornice partono dalla WebP 800 della card: se non si
+    // carica si usa il JPG (data-fallback)
+    imgs.forEach((i) => {
+      i.addEventListener("error", () => {
+        const fallback = i.dataset.fallback;
+        if (fallback && !i.src.endsWith(fallback)) i.src = fallback;
+      });
+    });
     let targetX = 0;
     let targetY = 0;
     let x = 0;

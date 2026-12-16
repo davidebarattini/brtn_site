@@ -67,20 +67,39 @@ if (hero) {
     return div;
   });
 
+  // Versione da scaricare: la WebP 1600 (img/sizes/Hero_image/, creata in
+  // build) se basta a coprire lo schermo, altrimenti l'originale (schermi
+  // retina grandi, telefoni in verticale). La foto copre tutta la hero: la
+  // larghezza che serve è quella dello schermo o, se lo schermo è più
+  // "stretto" della foto (circa 1.7:1), l'altezza per 1.7.
+  function slideSrc(src) {
+    const dpr = window.devicePixelRatio || 1;
+    const needed = Math.max(window.innerWidth, window.innerHeight * 1.7) * dpr;
+    if (needed > 1600) return src;
+    const name = src.split("/").pop().replace(/\.[^.]+$/, "");
+    return `img/sizes/Hero_image/${name}-1600.webp`;
+  }
+
   // Scarica la foto della slide e la mette come sfondo solo a download finito
-  // (niente immagini a metà). Una sola richiesta per slide.
+  // (niente immagini a metà). Una sola richiesta per slide; se la WebP non si
+  // carica si ripiega sull'originale.
   const slideLoads = [];
   const slideReady = images.map(() => false);
   function loadSlide(index) {
     if (!slideLoads[index]) {
       slideLoads[index] = new Promise((resolve) => {
         const img = new Image();
-        img.onload = img.onerror = () => {
-          heroDivs[index].style.backgroundImage = `url(${images[index]})`;
+        const done = () => {
+          heroDivs[index].style.backgroundImage = `url("${img.src}")`;
           slideReady[index] = true;
           resolve();
         };
-        img.src = images[index];
+        img.onload = done;
+        img.onerror = () => {
+          if (img.src.endsWith(".webp")) img.src = images[index];
+          else done();
+        };
+        img.src = slideSrc(images[index]);
       });
     }
     return slideLoads[index];

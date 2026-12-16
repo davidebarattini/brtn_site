@@ -1,0 +1,26 @@
+/* ---------------- Foto responsive (<picture> con WebP 800/1600) ----------------
+   Il <picture> non deve cambiare l'impaginazione: si comporta come se ci
+   fosse solo l'<img>, che resta l'elemento a cui si applicano gli stili di
+   sempre. Unica eccezione i riquadri a proporzione fissa di Bootstrap
+   (.ratio), che posizionano il figlio diretto: lì il <picture> fa da riquadro
+   e l'<img> lo riempie. */
+picture {
+  display: contents;
+}
+
+.ratio > picture {
+  display: block;
+}
+
+.ratio > picture > img {
+  width: 100%;
+  height: 100%;
+}
+
+/* width/height sulle <img> servono solo a riservare lo spazio (proporzioni
+   note prima del caricamento): la misura vera la decide il CSS di ogni
+   pagina. :where() ha specificità zero, quindi qualsiasi regola che imposta
+   un'altezza vince su questa. */
+:where(img[width][height]) {
+  height: auto;
+}

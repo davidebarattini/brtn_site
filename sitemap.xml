@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://brtnvisuals.com/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://brtnvisuals.com/About.html</loc>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/action.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Action/01_Action.jpg</image:loc>
     </image:image>
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/People.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/People/01_People.jpg</image:loc>
     </image:image>
@@ -249,7 +249,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/Project3.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Studio_Photography/02_People_13.jpg</image:loc>
     </image:image>
@@ -466,6 +466,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/Project8.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Running_Motions/2.jpg</image:loc>
     </image:image>
@@ -496,6 +497,7 @@
   </url>
   <url>
     <loc>https://brtnvisuals.com/Project9.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://brtnvisuals.com/img/Cerro_Abajo_Genova/2.jpg</image:loc>
     </image:image>

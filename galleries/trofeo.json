@@ -1,111 +1,384 @@
 {
   "title": "Trofeo Villa d'Este ACI Como 2025",
-  "generatedAt": "2026-10-28T01:56:03.012Z",
+  "generatedAt": "2026-12-16T00:20:15.361Z",
   "images": [
     {
       "src": "img/Trofeo_Villa_d'Este/02_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 1",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/02_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/02_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/02_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/03_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 2",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/03_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/03_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/03_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/04_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 3",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/04_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/04_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/04_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/05_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 4",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/05_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/05_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/05_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/06_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 5",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/06_Trofeo-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/06_Trofeo-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/06_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/07_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 6",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/07_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/07_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/07_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/08_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 7",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/08_Trofeo-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/08_Trofeo-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/08_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/09_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 8",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/09_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/09_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/09_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/10_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 9",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/10_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/10_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/10_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/11_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 10",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/11_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/11_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/11_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/12_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 11",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/12_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/12_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/12_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/13_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 12",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/13_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/13_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/13_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/14_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 13",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/14_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/14_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/14_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/16_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 14",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/16_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/16_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/16_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/17_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 15",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/17_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/17_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/17_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/18_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 16",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/18_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/18_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/18_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/19_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 17",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/19_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/19_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/19_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/20_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 18",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/20_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/20_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/20_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/21_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 19",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/21_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/21_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/21_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/22_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 20",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/22_Trofeo-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/22_Trofeo-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/22_Trofeo-800.webp"
     },
     {
       "src": "img/Trofeo_Villa_d'Este/23_Trofeo.jpg",
       "alt": "Classic cars at Trofeo Villa d'Este ACI Como 2025, photographed by Davide Barattini – photo 21",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "webp": [
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/23_Trofeo-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Trofeo_Villa_d'Este/23_Trofeo-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Trofeo_Villa_d'Este/23_Trofeo-800.webp"
     }
   ]
 }

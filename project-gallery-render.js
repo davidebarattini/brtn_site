@@ -27,14 +27,14 @@ async function loadGallery(key) {
   return await res.json();
 }
 
-function createItem(item, index) {
+function createItem(item, index, sizes) {
   const wrapper = document.createElement("div");
   wrapper.className = "gallery-item";
 
-  const img = document.createElement("img");
-  img.loading = "lazy";
-  img.src = item.src;
-  img.alt = item.alt || "";
+  // WebP 800/1600 col JPG come fallback (createResponsiveImage sta in
+  // gallery-order.js). Tutte in lazy loading: all'apertura si vede la
+  // copertina, la griglia parte più in basso.
+  const { root, img } = createResponsiveImage(item, sizes, false);
   img.dataset.index = String(index);
 
   const orientation = item.orientation || "auto";
@@ -53,7 +53,7 @@ function createItem(item, index) {
     { once: true }
   );
 
-  wrapper.appendChild(img);
+  wrapper.appendChild(root);
   return wrapper;
 }
 
@@ -111,8 +111,11 @@ function buildGallery(container, images) {
         ? alternateKeepingOrder(images)
         : mixForMobile(images, container.getAttribute("data-project-gallery") || "");
 
+  // Larghezza reale di una colonna, per scegliere la WebP 800 o 1600
+  const sizes = columnSizes(cols[0]);
+
   ordered.forEach((item, idx) => {
-    const wrapper = createItem(item, idx);
+    const wrapper = createItem(item, idx, sizes);
 
     // Masonry: scegli la colonna attualmente più corta (tie → la più a sinistra)
     let targetIdx = 0;

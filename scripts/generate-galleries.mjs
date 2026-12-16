@@ -59,7 +59,7 @@ const GALLERIES = [
   },
   {
     key: "wrc_sardegna",
-    title: "WRC Alghero - Sardinia",
+    title: "WRC Rally Italia Sardegna 2026",
     dir: "img/WRC_Sardegna",
     page: "Project7.html",
     alt: "WRC Rally Italia Sardegna, photographed by Davide Barattini",
@@ -163,17 +163,25 @@ function readImageSize(buf) {
   return null;
 }
 
-async function getOrientation(absPath) {
+/** Larghezza e altezza reali della foto (null se non leggibili). */
+async function getSize(absPath) {
   try {
     // Il SOF può stare ben oltre i primi KB (EXIF e profili colore sono grossi),
     // quindi si legge tutto il file: gira solo in fase di build.
-    const buf = await fs.readFile(absPath);
-    const size = readImageSize(buf);
-    if (!size || !size.width || !size.height) return "auto";
-    return size.width >= size.height ? "landscape" : "portrait";
+    const size = readImageSize(await fs.readFile(absPath));
+    return size && size.width && size.height ? size : null;
   } catch {
-    return "auto"; // il browser lo capisce dopo il load
+    return null;
   }
+}
+
+// Versioni WebP create da scripts/make-thumbs.sh (lato lungo in px)
+const WEBP_SIZES = [800, 1600];
+
+/** Larghezza della versione ridotta: lato lungo al massimo `max`, mai ingrandita. */
+function scaledWidth(size, max) {
+  const scale = Math.min(1, max / Math.max(size.width, size.height));
+  return Math.round(size.width * scale);
 }
 
 async function fileExists(absPath) {
@@ -202,19 +210,37 @@ async function listImages(relativeDir, altText) {
     .filter((name) => !isCover(name)) // la copertina non va in galleria
     .sort(compareFilenamesForGallery);
 
-  // Miniatura leggera (img/thumbs/<Cartella>/), creata da scripts/make-thumbs.sh:
-  // la usa la foto che segue il cursore in "Some shots". Solo se esiste.
-  const thumbDir = `img/thumbs/${path.basename(relativeDir)}`;
+  // Versioni WebP in img/sizes/<Cartella>/<nome>-800.webp e -1600.webp, create
+  // da scripts/make-thumbs.sh: le usano le gallerie (srcset), la foto
+  // ingrandita (1600) e la foto che segue il cursore in "Some shots" (thumb,
+  // la 800). Scritte solo se esistono, altrimenti resta l'originale.
+  const sizesDir = `img/sizes/${path.basename(relativeDir)}`;
 
   return Promise.all(
     names.map(async (name, i) => {
+      const size = await getSize(path.join(absDir, name));
       const image = {
         src: `${relativeDir}/${name}`.replaceAll("\\", "/"),
         alt: `${altText} – photo ${i + 1}`,
-        orientation: await getOrientation(path.join(absDir, name)),
+        orientation: size ? (size.width >= size.height ? "landscape" : "portrait") : "auto",
       };
-      const thumb = `${thumbDir}/${name}`;
-      if (await fileExists(path.join(PROJECT_ROOT, thumb))) image.thumb = thumb;
+      if (size) {
+        image.width = size.width;
+        image.height = size.height;
+      }
+
+      const stem = path.basename(name, path.extname(name));
+      const webp = [];
+      for (const max of WEBP_SIZES) {
+        const file = `${sizesDir}/${stem}-${max}.webp`;
+        if (size && (await fileExists(path.join(PROJECT_ROOT, file)))) {
+          webp.push({ src: file, width: scaledWidth(size, max) });
+        }
+      }
+      if (webp.length) {
+        image.webp = webp;
+        image.thumb = webp[0].src;
+      }
       return image;
     })
   );

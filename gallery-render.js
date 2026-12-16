@@ -76,14 +76,16 @@ function buildGallery(container, images, columnCount, downloadMap) {
 
   const isDelivery = container.hasAttribute("data-download-base");
 
+  // Larghezza reale di una colonna, per scegliere la WebP 800 o 1600
+  const sizes = columnSizes(cols[0]);
+
   ordered.forEach((item, idx) => {
     const wrapper = document.createElement("div");
     wrapper.className = "gallery-item";
 
-    const img = document.createElement("img");
-    img.loading = "lazy";
-    img.src = item.src;
-    img.alt = item.alt || "";
+    // WebP 800/1600 col JPG come fallback; la prima riga (le foto visibili
+    // all'apertura) si carica subito, le altre in lazy loading
+    const { root, img } = createResponsiveImage(item, sizes, idx < columnCount);
     img.dataset.index = String(idx);
 
     const orientation = item.orientation || "auto";
@@ -108,7 +110,7 @@ function buildGallery(container, images, columnCount, downloadMap) {
       { once: true }
     );
 
-    wrapper.appendChild(img);
+    wrapper.appendChild(root);
 
     // In consegna l'icona di download sta sopra la foto, in alto a destra
     if (isDelivery) wrapper.appendChild(createDownloadButton(item, container, downloadMap));

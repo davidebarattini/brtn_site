@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About me – Davide Barattini | brtn.visuals</title>
-  <meta name="description" content="I'm Davide Barattini (brtn.visuals), an Italian photographer and videomaker focused on sports photography, currently studying Visual Communication at SUPSI.">
+  <meta name="description" content="I'm Davide Barattini (brtn.visuals), an Italian sports photographer and videomaker based in Como, Italy, currently studying Visual Communication at SUPSI.">
   <link rel="canonical" href="https://brtnvisuals.com/About.html">
 
   <!-- Icone -->
@@ -21,14 +21,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://brtnvisuals.com/About.html">
   <meta property="og:title" content="About me – Davide Barattini | brtn.visuals">
-  <meta property="og:description" content="I'm Davide Barattini (brtn.visuals), an Italian photographer and videomaker focused on sports photography, currently studying Visual Communication at SUPSI.">
+  <meta property="og:description" content="I'm Davide Barattini (brtn.visuals), an Italian sports photographer and videomaker based in Como, Italy, currently studying Visual Communication at SUPSI.">
   <meta property="og:image" content="https://brtnvisuals.com/img/About/about_6.jpg">
   <meta property="og:image:width" content="2048">
   <meta property="og:image:height" content="1757">
   <meta property="og:image:alt" content="Portrait of Davide Barattini">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About me – Davide Barattini | brtn.visuals">
-  <meta name="twitter:description" content="I'm Davide Barattini (brtn.visuals), an Italian photographer and videomaker focused on sports photography, currently studying Visual Communication at SUPSI.">
+  <meta name="twitter:description" content="I'm Davide Barattini (brtn.visuals), an Italian sports photographer and videomaker based in Como, Italy, currently studying Visual Communication at SUPSI.">
   <meta name="twitter:image" content="https://brtnvisuals.com/img/About/about_6.jpg">
 
   <!-- Dati strutturati: chi è Davide Barattini / brtn.visuals -->
@@ -59,11 +59,23 @@
         "url": "https://brtnvisuals.com/",
         "image": "https://brtnvisuals.com/img/About/about_6.jpg",
         "jobTitle": "Photographer and Videomaker",
-        "description": "Italian photographer and videomaker focused on sports photography.",
+        "description": "Italian photographer and videomaker based in Como, focused on sports photography.",
         "nationality": {
           "@type": "Country",
           "name": "Italy"
         },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Como",
+          "addressRegion": "Lombardia",
+          "addressCountry": "IT"
+        },
+        "areaServed": [
+          "Como",
+          "Lombardia",
+          "Ticino",
+          "Italy"
+        ],
         "email": "mailto:brtn.visuals@gmail.com",
         "knowsAbout": [
           "Sports photography",
@@ -90,6 +102,7 @@
   <link rel="stylesheet" href="menu.css">
   <link rel="stylesheet" href="categories.css">
   <!-- Versione scura: togliere questa riga per tornare al chiaro -->
+  <link rel="stylesheet" href="images.css">
   <link rel="stylesheet" href="dark.css">
 </head>
 
@@ -137,9 +150,9 @@
   </nav>
 
   <div class="cat-float" aria-hidden="true">
-    <img src="img/cards/action.jpg" alt="" data-cat="action" loading="lazy">
-    <img src="img/cards/people.jpg" alt="" data-cat="people" loading="lazy">
-    <img src="img/cards/places.jpg" alt="" data-cat="places" loading="lazy">
+    <img src="img/sizes/cards/action-800.webp" data-fallback="img/cards/action.jpg" alt="" data-cat="action" loading="lazy">
+    <img src="img/sizes/cards/people-800.webp" data-fallback="img/cards/people.jpg" alt="" data-cat="people" loading="lazy">
+    <img src="img/sizes/cards/places-800.webp" data-fallback="img/cards/places.jpg" alt="" data-cat="places" loading="lazy">
   </div>
 
   <div class="menu-foot">
@@ -169,7 +182,7 @@
       <!-- Testo -->
       <div class="col-12 col-lg-6 about-text-col">
         <p>
-          I’m Davide Barattini, an Italian photographer and videomaker, passionate about capturing stories and emotions through images. 
+          I’m Davide Barattini, an Italian photographer and videomaker based in Como, Italy, passionate about capturing stories and emotions through images. 
           My main focus is <strong>sports photography</strong>, where I can freeze the energy, movement, and intensity of every moment.
         </p>
         <p>
@@ -197,7 +210,10 @@
 
       <!-- Immagine -->
       <div class="col-12 col-lg-6 about-img-col">
-        <img loading="lazy" src="img/About/about_6.jpg" alt="Portrait of Davide Barattini, photographer and videomaker behind brtn.visuals" class="about-img">
+        <picture>
+          <source type="image/webp" srcset="img/sizes/About/about_6-800.webp 800w, img/sizes/About/about_6-1600.webp 1600w" sizes="(max-width: 992px) 80vw, 36vw">
+          <img width="2048" height="1757" loading="lazy" src="img/About/about_6.jpg" alt="Portrait of Davide Barattini, photographer and videomaker behind brtn.visuals" class="about-img">
+        </picture>
       </div>
     </div>
   </div>
@@ -212,16 +228,28 @@
     <!-- Immagini -->
     <div class="row gx-3"> <!-- gx-3 = gutter orizzontale 24px -->
       <div class="col-6 col-md-3">
-        <img loading="lazy" src="img/About/About2_low.jpg" alt="Studio portrait of a model in a black leather jacket and sunglasses" class="stay-img">
+        <picture>
+          <source type="image/webp" srcset="img/sizes/About/About2_low-800.webp 533w, img/sizes/About/About2_low-1600.webp 1066w" sizes="(max-width: 576px) 45vw, 23vw">
+          <img width="1365" height="2048" loading="lazy" src="img/About/About2_low.jpg" alt="Studio portrait of a model in a black leather jacket and sunglasses" class="stay-img">
+        </picture>
       </div>
       <div class="col-6 col-md-3">
-        <img loading="lazy" src="img/About/About3_low.jpg" alt="Black and white forest covered in fog" class="stay-img">
+        <picture>
+          <source type="image/webp" srcset="img/sizes/About/About3_low-800.webp 534w, img/sizes/About/About3_low-1600.webp 1067w" sizes="(max-width: 576px) 45vw, 23vw">
+          <img width="1366" height="2048" loading="lazy" src="img/About/About3_low.jpg" alt="Black and white forest covered in fog" class="stay-img">
+        </picture>
       </div>
       <div class="col-6 col-md-3">
-        <img loading="lazy" src="img/About/Places2_low.jpg" alt="Paraglider flying over an alpine valley" class="stay-img">
+        <picture>
+          <source type="image/webp" srcset="img/sizes/About/Places2_low-800.webp 533w, img/sizes/About/Places2_low-1600.webp 1066w" sizes="(max-width: 576px) 45vw, 23vw">
+          <img width="1365" height="2048" loading="lazy" src="img/About/Places2_low.jpg" alt="Paraglider flying over an alpine valley" class="stay-img">
+        </picture>
       </div>
       <div class="col-6 col-md-3">
-        <img loading="lazy" src="img/About/About1_low.jpg" alt="Motion-blurred studio portrait in profile" class="stay-img">
+        <picture>
+          <source type="image/webp" srcset="img/sizes/About/About1_low-800.webp 533w, img/sizes/About/About1_low-1600.webp 1066w" sizes="(max-width: 576px) 45vw, 23vw">
+          <img width="1365" height="2048" loading="lazy" src="img/About/About1_low.jpg" alt="Motion-blurred studio portrait in profile" class="stay-img">
+        </picture>
       </div>
     </div>
 <div class="text-center">

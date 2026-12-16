@@ -3,5 +3,7 @@
 img/*/Download/
 *.zip
 
-# Miniature create da scripts/make-thumbs.sh (in locale e nella GitHub Action)
+# Versioni WebP create da scripts/make-thumbs.sh (in locale e nella GitHub
+# Action): non vanno nel repository
+img/sizes/
 img/thumbs/

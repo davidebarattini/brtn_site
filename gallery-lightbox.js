@@ -38,9 +38,21 @@ document.addEventListener("DOMContentLoaded", function () {
     return ((i % n) + n) % n;
   }
 
+  // Versione grande della foto: la WebP 1600 (data-large, messa dai renderer);
+  // l'originale (data-full) solo se manca o se la WebP non si carica
+  function largeSrc(img) {
+    return img.dataset.large || img.dataset.full || img.currentSrc || img.src;
+  }
+
+  lightboxImg.addEventListener("error", () => {
+    const full = lightboxImg.dataset.full;
+    if (full && lightboxImg.getAttribute("src") !== full) lightboxImg.src = full;
+  });
+
   function setImage(images) {
     const img = images[currentIndex];
-    lightboxImg.src = img.src;
+    lightboxImg.dataset.full = img.dataset.full || img.src;
+    lightboxImg.src = largeSrc(img);
     lightboxImg.alt = img.alt;
     if (typeof updatePeekImage === "function") updatePeekImage();
   }
@@ -177,7 +189,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!peekDir) return;
     const images = getImages();
     if (images.length < 2) return;
-    peekImg.src = images[wrap(currentIndex + peekDir, images.length)].src;
+    // La versione già scaricata per la griglia (la WebP scelta dal browser)
+    const next = images[wrap(currentIndex + peekDir, images.length)];
+    peekImg.src = next.currentSrc || next.src;
   }
 
   function peekTick() {

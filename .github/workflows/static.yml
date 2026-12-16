@@ -38,13 +38,21 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "24"
-      # Miniature leggere per la foto che segue il cursore in "Some shots"
-      # (non stanno nel repository: si rifanno a ogni pubblicazione)
-      - name: Make thumbnails
+      # Versioni WebP 800/1600 di tutte le foto (non stanno nel repository).
+      # La cache le conserva tra una pubblicazione e l'altra: la chiave cambia
+      # appena cambia una foto o lo script, e allora si rifanno tutte.
+      - name: Restore WebP versions
+        uses: actions/cache@v4
+        with:
+          path: img/sizes
+          key: webp-${{ hashFiles('img/**/*.jpg', 'img/**/*.jpeg', 'img/**/*.JPG', 'scripts/make-thumbs.sh') }}
+      - name: Make WebP versions
+        env:
+          ONLY_MISSING: "1"
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq imagemagick
-          bash scripts/make-thumbs.sh img/Action img/People img/Places
+          sudo apt-get install -y -qq imagemagick webp
+          bash scripts/make-thumbs.sh
       - name: Generate galleries JSON and sitemap
         run: node scripts/generate-galleries.mjs
       # Autore, credito e copyright nei metadati delle foto pubblicate

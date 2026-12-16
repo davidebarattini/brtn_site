@@ -1,4 +1,5 @@
-// Ordine delle foto per la colonna singola su mobile, condiviso da
+// Ordine delle foto per la colonna singola su mobile (e, in fondo, le foto
+// responsive in <picture>), condiviso da
 // project-gallery-render.js (progetti) e gallery-render.js (Action/People/Places).
 // Va caricato prima di quegli script.
 
@@ -120,4 +121,59 @@ function alternateKeepingOrder(images) {
   };
 
   return place(0, 0, false, 0, 0) ? out : images;
+}
+
+// ---------------- Foto responsive: <picture> con WebP 800/1600 ----------------
+// Condiviso da gallery-render.js e project-gallery-render.js. Dal JSON della
+// galleria: src (JPG originale, fallback), width/height (riservano lo spazio
+// prima del caricamento) e webp [{ src, width }] (versioni create in build).
+// sizes: larghezza con cui la foto viene mostrata, per scegliere 800 o 1600.
+// eager: le prime foto visibili si caricano subito, le altre quando servono.
+// Sull'<img> restano data-large (WebP 1600, per la foto ingrandita) e
+// data-full (l'originale, se la WebP non si carica).
+function createResponsiveImage(item, sizes, eager) {
+  const img = document.createElement("img");
+  img.alt = item.alt || "";
+  img.decoding = "async";
+  if (eager) {
+    img.loading = "eager";
+    img.fetchPriority = "high";
+  } else {
+    img.loading = "lazy";
+  }
+  if (item.width && item.height) {
+    img.width = item.width;
+    img.height = item.height;
+  }
+
+  const webp = Array.isArray(item.webp) ? item.webp : [];
+  img.dataset.full = item.src;
+  if (webp.length) img.dataset.large = webp[webp.length - 1].src;
+
+  if (webp.length === 0) {
+    img.src = item.src;
+    return { root: img, img };
+  }
+
+  // Prima la <source>, poi l'<img> e solo alla fine il src: così il browser
+  // sceglie subito la WebP e non scarica il JPG per niente
+  const picture = document.createElement("picture");
+  const source = document.createElement("source");
+  source.type = "image/webp";
+  source.srcset = webp.map((v) => `${encodeURI(v.src)} ${v.width}w`).join(", ");
+  source.sizes = sizes;
+  picture.appendChild(source);
+  picture.appendChild(img);
+  img.src = item.src;
+  return { root: picture, img };
+}
+
+// Larghezza di una colonna in vw (per l'attributo sizes): misurata sulla
+// colonna vera, così tiene conto di margini e spazi tra le colonne e resta
+// giusta anche ridimensionando la finestra
+function columnSizes(col) {
+  const w = col.getBoundingClientRect().width;
+  const vw = window.innerWidth || document.documentElement.clientWidth;
+  if (!w || !vw) return "100vw";
+  return `${Math.ceil((w / vw) * 1000) / 10}vw`;
 }

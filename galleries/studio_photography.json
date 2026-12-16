@@ -1,96 +1,330 @@
 {
   "title": "Studio Photography",
-  "generatedAt": "2026-10-28T01:56:03.007Z",
+  "generatedAt": "2026-12-16T00:20:15.356Z",
   "images": [
     {
       "src": "img/Studio_Photography/02_People_13.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 1",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/02_People_13-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/Studio_Photography/02_People_13-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/02_People_13-800.webp"
     },
     {
       "src": "img/Studio_Photography/05_People_16.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 2",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/05_People_16-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/05_People_16-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/05_People_16-800.webp"
     },
     {
       "src": "img/Studio_Photography/06_People_17.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 3",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/06_People_17-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/06_People_17-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/06_People_17-800.webp"
     },
     {
       "src": "img/Studio_Photography/08_People_20.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 4",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/08_People_20-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/Studio_Photography/08_People_20-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/08_People_20-800.webp"
     },
     {
       "src": "img/Studio_Photography/09_People_22.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 5",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/09_People_22-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/Studio_Photography/09_People_22-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/09_People_22-800.webp"
     },
     {
       "src": "img/Studio_Photography/11_People_23.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 6",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/11_People_23-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/11_People_23-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/11_People_23-800.webp"
     },
     {
       "src": "img/Studio_Photography/13_People_15.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 7",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 2026,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/13_People_15-800.webp",
+          "width": 800
+        },
+        {
+          "src": "img/sizes/Studio_Photography/13_People_15-1600.webp",
+          "width": 1600
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/13_People_15-800.webp"
     },
     {
       "src": "img/Studio_Photography/17_People.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 8",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/17_People-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/Studio_Photography/17_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/17_People-800.webp"
     },
     {
       "src": "img/Studio_Photography/19_People.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 9",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/19_People-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/Studio_Photography/19_People-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/19_People-800.webp"
     },
     {
       "src": "img/Studio_Photography/DSC02212-Edit.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 10",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1366,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/DSC02212-Edit-800.webp",
+          "width": 534
+        },
+        {
+          "src": "img/sizes/Studio_Photography/DSC02212-Edit-1600.webp",
+          "width": 1067
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/DSC02212-Edit-800.webp"
     },
     {
       "src": "img/Studio_Photography/DSC02300-Edit.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 11",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/DSC02300-Edit-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/DSC02300-Edit-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/DSC02300-Edit-800.webp"
     },
     {
       "src": "img/Studio_Photography/DSC02322-Edit.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 12",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/DSC02322-Edit-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/DSC02322-Edit-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/DSC02322-Edit-800.webp"
     },
     {
       "src": "img/Studio_Photography/DSC02832-Edit.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 13",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/DSC02832-Edit-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/DSC02832-Edit-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/DSC02832-Edit-800.webp"
     },
     {
       "src": "img/Studio_Photography/DSC02871.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 14",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/DSC02871-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/DSC02871-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/DSC02871-800.webp"
     },
     {
       "src": "img/Studio_Photography/DSC02877-Edit-2.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 15",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/DSC02877-Edit-2-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/DSC02877-Edit-2-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/DSC02877-Edit-2-800.webp"
     },
     {
       "src": "img/Studio_Photography/DSC02880.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 16",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/DSC02880-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/DSC02880-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/DSC02880-800.webp"
     },
     {
       "src": "img/Studio_Photography/DSC02881-Edit.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 17",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/DSC02881-Edit-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/DSC02881-Edit-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/DSC02881-Edit-800.webp"
     },
     {
       "src": "img/Studio_Photography/DSC02903-Edit.jpg",
       "alt": "Studio photography in Milan by Davide Barattini – photo 18",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "webp": [
+        {
+          "src": "img/sizes/Studio_Photography/DSC02903-Edit-800.webp",
+          "width": 533
+        },
+        {
+          "src": "img/sizes/Studio_Photography/DSC02903-Edit-1600.webp",
+          "width": 1066
+        }
+      ],
+      "thumb": "img/sizes/Studio_Photography/DSC02903-Edit-800.webp"
     }
   ]
 }
