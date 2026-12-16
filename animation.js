@@ -182,31 +182,73 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ---------------- Home: anteprima video delle card progetto ----------------
-// Su desktop, passando col mouse su una card con video parte una clip breve,
-// muta e in loop sopra la copertina. Il video si scarica solo al primo
-// passaggio del mouse; togliendo il mouse si ferma e torna la foto.
+// Una clip breve, muta e in loop sopra la copertina:
+// - desktop: parte passando col mouse sulla card;
+// - telefono e iPad (niente hover): parte da sola quando, scrollando, la card
+//   è in vista, e si ferma quando esce.
+// Il video si scarica solo la prima volta che serve. Se il browser blocca
+// l'avvio automatico (es. risparmio energetico su iPhone) resta la foto.
 (function () {
-  if (!window.matchMedia("(hover: hover) and (min-width: 993px)").matches) return;
+  const videos = document.querySelectorAll(".project-card .project-preview");
+  const canHover = window.matchMedia("(hover: hover) and (min-width: 993px)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.querySelectorAll(".project-card .project-preview").forEach((video) => {
+  videos.forEach((video) => {
     const card = video.closest(".project-card");
-    let leaveTimer = null;
+    let active = false;
+    let stopTimer = null;
 
-    video.addEventListener("playing", () => video.classList.add("is-playing"));
-
-    card.addEventListener("mouseenter", () => {
-      window.clearTimeout(leaveTimer);
+    const play = () => {
       if (!video.src) video.src = video.dataset.src;
+      video.muted = true; // iOS avvia da soli solo i video muti
       video.play().catch(() => {});
-    });
+    };
 
-    card.addEventListener("mouseleave", () => {
+    const start = () => {
+      active = true;
+      window.clearTimeout(stopTimer);
+      play();
+      // Ripartito durante la dissolvenza: il video non si era ancora fermato
+      if (!video.paused && video.readyState > 2) video.classList.add("is-playing");
+    };
+
+    const stop = () => {
+      active = false;
       video.classList.remove("is-playing");
       // Ferma e riavvolge a dissolvenza finita
-      leaveTimer = window.setTimeout(() => {
+      window.clearTimeout(stopTimer);
+      stopTimer = window.setTimeout(() => {
         video.pause();
         video.currentTime = 0;
       }, 500);
+    };
+
+    video.addEventListener("playing", () => {
+      if (active) video.classList.add("is-playing");
     });
+
+    if (canHover) {
+      card.addEventListener("mouseenter", start);
+      card.addEventListener("mouseleave", stop);
+      return;
+    }
+
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+    // Parte con il 60% della card in vista, si ferma sotto il 30%: il margine
+    // tra i due evita che si accenda e spenga a ogni piccolo scroll
+    new IntersectionObserver((entries) => {
+      const ratio = entries[entries.length - 1].intersectionRatio;
+      if (!active && ratio >= 0.6) start();
+      else if (active && ratio < 0.3) stop();
+    }, { threshold: [0, 0.3, 0.6] }).observe(card);
+
+    // Tornando sulla pagina (altra app, altra scheda, tasto indietro) iOS
+    // lascia il video in pausa: se la card è ancora in vista riparte
+    const resume = () => {
+      if (active && !document.hidden) play();
+    };
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("pageshow", resume);
   });
 })();

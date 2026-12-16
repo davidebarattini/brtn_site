@@ -1,6 +1,6 @@
 {
   "title": "Morzine",
-  "generatedAt": "2026-12-16T00:20:15.350Z",
+  "generatedAt": "2026-12-16T11:05:14.327Z",
   "images": [
     {
       "src": "img/Morzine/02_Action7.jpg",
@@ -165,26 +165,8 @@
       "thumb": "img/sizes/Morzine/10_DSC01692-800.webp"
     },
     {
-      "src": "img/Morzine/11_DSC02007.jpg",
-      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 10",
-      "orientation": "portrait",
-      "width": 1365,
-      "height": 2048,
-      "webp": [
-        {
-          "src": "img/sizes/Morzine/11_DSC02007-800.webp",
-          "width": 533
-        },
-        {
-          "src": "img/sizes/Morzine/11_DSC02007-1600.webp",
-          "width": 1066
-        }
-      ],
-      "thumb": "img/sizes/Morzine/11_DSC02007-800.webp"
-    },
-    {
       "src": "img/Morzine/12_DSC02014.jpg",
-      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 11",
+      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 10",
       "orientation": "portrait",
       "width": 1365,
       "height": 2048,
@@ -201,26 +183,8 @@
       "thumb": "img/sizes/Morzine/12_DSC02014-800.webp"
     },
     {
-      "src": "img/Morzine/13_DSC02241.jpg",
-      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 12",
-      "orientation": "portrait",
-      "width": 1365,
-      "height": 2048,
-      "webp": [
-        {
-          "src": "img/sizes/Morzine/13_DSC02241-800.webp",
-          "width": 533
-        },
-        {
-          "src": "img/sizes/Morzine/13_DSC02241-1600.webp",
-          "width": 1066
-        }
-      ],
-      "thumb": "img/sizes/Morzine/13_DSC02241-800.webp"
-    },
-    {
       "src": "img/Morzine/14_DSC02357.jpg",
-      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 13",
+      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 11",
       "orientation": "portrait",
       "width": 1365,
       "height": 2048,
@@ -237,26 +201,8 @@
       "thumb": "img/sizes/Morzine/14_DSC02357-800.webp"
     },
     {
-      "src": "img/Morzine/15_DSC02385.jpg",
-      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 14",
-      "orientation": "portrait",
-      "width": 1365,
-      "height": 2048,
-      "webp": [
-        {
-          "src": "img/sizes/Morzine/15_DSC02385-800.webp",
-          "width": 533
-        },
-        {
-          "src": "img/sizes/Morzine/15_DSC02385-1600.webp",
-          "width": 1066
-        }
-      ],
-      "thumb": "img/sizes/Morzine/15_DSC02385-800.webp"
-    },
-    {
       "src": "img/Morzine/16_DSC02408.jpg",
-      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 15",
+      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 12",
       "orientation": "portrait",
       "width": 1365,
       "height": 2048,
@@ -274,7 +220,7 @@
     },
     {
       "src": "img/Morzine/17_DSC03456.jpg",
-      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 16",
+      "alt": "Garpez Racing mountain biking at Avoriaz Bike Park, photographed by Davide Barattini – photo 13",
       "orientation": "landscape",
       "width": 2048,
       "height": 1365,

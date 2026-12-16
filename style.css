@@ -821,28 +821,10 @@ body.menu-open {
     }
   }
 
-  /* Anteprima video sopra la copertina (card con video): compare in
-     dissolvenza mentre il mouse è sulla card; velo e titolo restano sopra */
-  .project-card .project-preview {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    /* stesso zoom della foto in hover (.project-image:hover), altrimenti la
-       foto ingrandita spunta come un bordino intorno al video */
-    transition: opacity 0.5s ease, transform 0.3s ease-in-out;
-    pointer-events: none;
-  }
-
+  /* Anteprima video: stesso zoom della foto in hover (.project-image:hover),
+     altrimenti la foto ingrandita spunta come un bordino intorno al video */
   .project-card:hover .project-preview {
     transform: scale(1.02);
-  }
-
-  .project-card .project-preview.is-playing {
-    opacity: 1;
   }
 
   /* Senza testo sotto le card il pulsante resterebbe attaccato alle foto:
@@ -1484,10 +1466,23 @@ h1, h2, h3, h4, h5, h6,
   transform: scaleX(1);
 }
 
-/* Anteprima video delle card: solo su desktop (sotto i 993px non si scarica né
-   si vede, resta la foto) */
-.project-preview {
-  display: none;
+/* Anteprima video sopra la copertina (card con video): compare in dissolvenza
+   in hover su desktop, quando la card è in vista su telefono e iPad
+   (animation.js). Velo, sfumatura e titolo restano sopra */
+.project-card .project-preview {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.3s ease-in-out;
+  pointer-events: none;
+}
+
+.project-card .project-preview.is-playing {
+  opacity: 1;
 }
 
 /* Footer: voci in regular come tutti i titoli del sito (desktop e mobile) */
