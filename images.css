@@ -8,6 +8,11 @@ picture {
   display: contents;
 }
 
+/* Con display: contents anche <source> diventa figlio della griglia o del flex
+   che contiene la foto e ne occupa una cella (vuota): va tolto dal layout.
+   La scelta della WebP funziona lo stesso. */
+picture > source { display: none; }
+
 .ratio > picture {
   display: block;
 }
