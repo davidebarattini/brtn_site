@@ -52,7 +52,7 @@
   dot.innerHTML = '<div class="cursor-dot-inner"></div>';
 
   // Elementi su cui il punto si ingrandisce
-  const INTERACTIVE = "a, button:not(.submenu-toggle), [role='button'], .gallery-item img, .masonry img, .project-card";
+  const INTERACTIVE = "a, button:not(.submenu-toggle), [role='button'], .gallery-item img, .masonry img, .cover-zoomable, .project-card";
 
   // Lettere del logo, in pixel dell'immagine originale (1005×400): B, R, T, N, .
   // I tagli stanno a metà tra una lettera e l'altra

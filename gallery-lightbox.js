@@ -4,6 +4,8 @@
 // - Cambiando foto (frecce, tastiera, swipe) la foto scivola nella
 //   direzione giusta.
 // - "Previous" / "Next": in hover mostrano l'anteprima della foto vicina.
+// - Nei progetti anche la copertina (o le due foto della copertina) si apre:
+//   è la prima foto della serie, poi si prosegue con la galleria.
 // Le animazioni usano solo transform e opacity (Web Animations API).
 document.addEventListener("DOMContentLoaded", function () {
   const lightbox = document.getElementById("lightbox");
@@ -21,6 +23,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canAnimate = !reduceMotion && typeof lightboxImg.animate === "function";
 
+  // Foto di copertina dei progetti (solo foto: le copertine video restano)
+  const covers = Array.from(document.querySelectorAll(".foto-wrapper img"));
+  covers.forEach((img) => {
+    // Versione grande: la WebP più larga del <source>, come data-large delle
+    // foto della galleria; l'originale resta il fallback
+    const source = img.parentElement.querySelector("source[srcset]");
+    const largest = source?.getAttribute("srcset").split(",").pop().trim().split(/\s+/)[0];
+    if (largest) img.dataset.large = largest;
+    img.dataset.full = img.getAttribute("src");
+    img.classList.add("cover-zoomable");
+  });
+
   let currentIndex = 0;
   let activeMasonry = masonries[0];
   let hideTimer = null;
@@ -31,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function getImages() {
-    return Array.from(activeMasonry.querySelectorAll("img"));
+    return [...covers, ...activeMasonry.querySelectorAll("img")];
   }
 
   function wrap(i, n) {
@@ -240,6 +254,14 @@ document.addEventListener("DOMContentLoaded", function () {
       if (index < 0) return;
       currentIndex = index;
       openFrom(target);
+    });
+  });
+
+  covers.forEach((img) => {
+    img.addEventListener("click", () => {
+      activeMasonry = masonries[0];
+      currentIndex = getImages().indexOf(img);
+      openFrom(img);
     });
   });
 

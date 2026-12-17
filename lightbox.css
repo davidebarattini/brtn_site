@@ -209,3 +209,9 @@
     transition: none;
   }
 }
+
+/* Copertina dei progetti: si apre nella lightbox come le foto della galleria
+   (gallery-lightbox.js) */
+.foto-wrapper img.cover-zoomable {
+  cursor: pointer;
+}
