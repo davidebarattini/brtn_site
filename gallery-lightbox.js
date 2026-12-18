@@ -33,6 +33,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (largest) img.dataset.large = largest;
     img.dataset.full = img.getAttribute("src");
     img.classList.add("cover-zoomable");
+    // Cornice per l'effetto in hover (zoom e credito, in lightbox.css)
+    if (img.parentElement.tagName === "PICTURE") img.parentElement.classList.add("cover-frame");
   });
 
   let currentIndex = 0;
