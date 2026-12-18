@@ -10,7 +10,6 @@
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"; // stessa curva di scroll-reveal.js
   const REVEAL_MS = 1100;
   const STAGGER = 90; // ms tra elementi che entrano insieme
   const MAX_DELAY = 450;
@@ -19,43 +18,7 @@
   html.classList.add("pe");
   let galleryShown = false; // vedi gallery:rendered più sotto
 
-  const style = document.createElement("style");
-  style.textContent = `
-    /* Testata: freccia, titolo e descrizione da sinistra */
-    html.pe .back-link,
-    html.pe .page-title,
-    html.pe .project-subtitle,
-    html.pe .page-intro {
-      opacity: 0; transform: translateX(-40px);
-      transition: opacity 0.9s ${EASE}, transform 0.9s ${EASE};
-    }
-    html.pe .page-title { transition-delay: 0.08s; }
-    html.pe .project-subtitle,
-    html.pe .page-intro { transition-delay: 0.16s; }
-    html.pe.pe-go .back-link,
-    html.pe.pe-go .page-title,
-    html.pe.pe-go .project-subtitle,
-    html.pe.pe-go .page-intro { opacity: 1; transform: none; }
-
-    /* Copertina: si allarga ai lati */
-    html.pe .foto-wrapper,
-    html.pe .video-wrapper {
-      opacity: 0; clip-path: inset(0 12% 0 12%);
-      transition: opacity 0.6s ease 0.25s, clip-path 1.2s ${EASE} 0.25s;
-    }
-    html.pe.pe-go .foto-wrapper,
-    html.pe.pe-go .video-wrapper { opacity: 1; clip-path: inset(0 0 0 0); }
-
-    /* Sotto la copertina: comparsa allo scroll */
-    .pe-reveal {
-      opacity: 0;
-      transform: translate3d(0, 48px, 0);
-      transition: opacity ${REVEAL_MS}ms ${EASE}, transform ${REVEAL_MS}ms ${EASE};
-      transition-delay: var(--reveal-delay, 0ms);
-    }
-    .pe-reveal.is-visible { opacity: 1; transform: none; }
-  `;
-  document.head.appendChild(style);
+  // Stili in motion.css (la Content Security Policy blocca i <style> creati da qui)
 
   const observer =
     "IntersectionObserver" in window

@@ -7,44 +7,7 @@
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-  const SIZE = 8; // px, come il punto del logo nella navbar
-
-  const style = document.createElement("style");
-  style.textContent = `
-    html.has-dot-cursor,
-    html.has-dot-cursor * { cursor: none !important; }
-    .cursor-dot {
-      position: fixed; top: 0; left: 0; z-index: 100000;
-      width: ${SIZE}px; height: ${SIZE}px;
-      margin: -${SIZE / 2}px 0 0 -${SIZE / 2}px;
-      pointer-events: none;
-      will-change: transform;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-    .cursor-dot.is-visible { opacity: 1; }
-    .cursor-dot-inner {
-      width: 100%; height: 100%; border-radius: 50%;
-      background: #fff;
-      /* filo scuro appena visibile: il punto si vede anche sui fondi chiari */
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .cursor-dot.is-hover .cursor-dot-inner { transform: scale(2.2); }
-    .cursor-dot.is-down .cursor-dot-inner { transform: scale(0.7); }
-
-    /* Logo diviso in lettere: stessa immagine, ritagliata per lettera */
-    .logo-fx { position: relative; display: inline-block; line-height: 0; }
-    .logo-fx > img { opacity: 0; }
-    .logo-fx-letter {
-      position: absolute; top: 0; height: 100%;
-      background-repeat: no-repeat;
-      transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 1));
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-  `;
-  document.head.appendChild(style);
+  // Stili in motion.css (la Content Security Policy blocca i <style> creati da qui)
 
   const dot = document.createElement("div");
   dot.className = "cursor-dot";

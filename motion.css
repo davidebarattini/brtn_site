@@ -1,0 +1,120 @@
+/* ---------------- Stili degli script animati ----------------
+   Prima li inseriva ogni script nella pagina (<style> creato da JavaScript),
+   ma la Content Security Policy (style-src 'self') blocca gli stili scritti
+   nella pagina: ora stanno qui. Va caricato dopo gli altri CSS, come lo erano
+   loro. I valori numerici (durate, misure) devono restare uguali a quelli
+   indicati nello script corrispondente. */
+
+/* ---------- Pagine progetto e gallerie: entrata (project-enter.js) ---------- */
+/* Testata: freccia, titolo e descrizione da sinistra */
+html.pe .back-link,
+html.pe .page-title,
+html.pe .project-subtitle,
+html.pe .page-intro {
+  opacity: 0; transform: translateX(-40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.pe .page-title { transition-delay: 0.08s; }
+html.pe .project-subtitle,
+html.pe .page-intro { transition-delay: 0.16s; }
+html.pe.pe-go .back-link,
+html.pe.pe-go .page-title,
+html.pe.pe-go .project-subtitle,
+html.pe.pe-go .page-intro { opacity: 1; transform: none; }
+
+/* Copertina: si allarga ai lati */
+html.pe .foto-wrapper,
+html.pe .video-wrapper {
+  opacity: 0; clip-path: inset(0 12% 0 12%);
+  transition: opacity 0.6s ease 0.25s, clip-path 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+html.pe.pe-go .foto-wrapper,
+html.pe.pe-go .video-wrapper { opacity: 1; clip-path: inset(0 0 0 0); }
+
+/* Sotto la copertina: comparsa allo scroll */
+.pe-reveal {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+  transition: opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1), transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.pe-reveal.is-visible { opacity: 1; transform: none; }
+
+
+/* ---------- Home: comparsa allo scroll (scroll-reveal.js) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+  transition:
+    opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+
+/* ---------- Cursore a puntino e logo diviso in lettere (cursor.js) ---------- */
+html.has-dot-cursor,
+html.has-dot-cursor * { cursor: none !important; }
+.cursor-dot {
+  position: fixed; top: 0; left: 0; z-index: 100000;
+  width: 8px; height: 8px;
+  margin: -4px 0 0 -4px;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cursor-dot.is-visible { opacity: 1; }
+.cursor-dot-inner {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: #fff;
+  /* filo scuro appena visibile: il punto si vede anche sui fondi chiari */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cursor-dot.is-hover .cursor-dot-inner { transform: scale(2.2); }
+.cursor-dot.is-down .cursor-dot-inner { transform: scale(0.7); }
+
+/* Logo diviso in lettere: stessa immagine, ritagliata per lettera */
+.logo-fx { position: relative; display: inline-block; line-height: 0; }
+.logo-fx > img { opacity: 0; }
+.logo-fx-letter {
+  position: absolute; top: 0; height: 100%;
+  background-repeat: no-repeat;
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 1));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+
+/* ---------- Home: lettere del titolo e parola che cambia (hero-title.js) ---------- */
+.hero-text h1 .hl {
+  display: inline-block;
+  -webkit-text-stroke: calc(var(--w, 0) * 0.07em) currentColor;
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
+  transition: -webkit-text-stroke-width 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Area visibile della parola: aperta ai lati e sotto, così le lettere
+   che diventano bold o si scostano non vengono tagliate; durante il cambio
+   si chiude ai lati, per non far sovrapporre la parola a "together." */
+.hero-word {
+  display: inline-block;
+  position: relative;
+  vertical-align: bottom;
+  white-space: nowrap;
+  clip-path: inset(-0.2em -0.6em -0.3em -0.6em);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-word.is-switching { clip-path: inset(-0.2em 0 -0.3em 0); }
+.hero-word-inner {
+  display: inline-block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.hero-word-inner.is-out { transform: translateY(-100%); opacity: 0; }
+.hero-word-inner.is-in-start { transform: translateY(100%); opacity: 0; transition: none; }
+

@@ -26,23 +26,7 @@
   const STAGGER = 90; // ms tra un elemento e il successivo
   const MAX_DELAY = 450; // ms
 
-  const style = document.createElement("style");
-  style.textContent = `
-    .reveal {
-      opacity: 0;
-      transform: translate3d(0, 48px, 0);
-      transition:
-        opacity ${DURATION}ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform ${DURATION}ms cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: var(--reveal-delay, 0ms);
-      will-change: opacity, transform;
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  `;
-  document.head.appendChild(style);
+  // Stili in motion.css (la Content Security Policy blocca i <style> creati da qui)
 
   const observer = new IntersectionObserver(
     (entries) => {

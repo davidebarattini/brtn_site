@@ -13,39 +13,11 @@
   const WORDS = ["create", "capture", "shoot", "edit", "tell stories"];
   const WORD_MS = 2600; // ogni quanto cambia la parola
   const RADIUS = 160; // px: distanza entro cui le lettere prendono peso
-  const MAX_STROKE = 0.07; // em: contorno massimo (≈ bold pieno)
   const MAX_SHIFT = 4; // px: di quanto una lettera si scosta dal cursore
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  const style = document.createElement("style");
-  style.textContent = `
-    .hero-text h1 .hl {
-      display: inline-block;
-      -webkit-text-stroke: calc(var(--w, 0) * ${MAX_STROKE}em) currentColor;
-      transform: translate(var(--dx, 0px), var(--dy, 0px));
-      transition: -webkit-text-stroke-width 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    /* Area visibile della parola: aperta ai lati e sotto, così le lettere
-       che diventano bold o si scostano non vengono tagliate; durante il cambio
-       si chiude ai lati, per non far sovrapporre la parola a "together." */
-    .hero-word {
-      display: inline-block;
-      position: relative;
-      vertical-align: bottom;
-      white-space: nowrap;
-      clip-path: inset(-0.2em -0.6em -0.3em -0.6em);
-      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .hero-word.is-switching { clip-path: inset(-0.2em 0 -0.3em 0); }
-    .hero-word-inner {
-      display: inline-block;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-    }
-    .hero-word-inner.is-out { transform: translateY(-100%); opacity: 0; }
-    .hero-word-inner.is-in-start { transform: translateY(100%); opacity: 0; transition: none; }
-  `;
-  document.head.appendChild(style);
+  // Stili in motion.css (la Content Security Policy blocca i <style> creati da qui)
 
   // Testo completo per screen reader; le lettere divise restano solo visive
   title.setAttribute("aria-label", "Hi, I’m Davide. Let’s create together.");
@@ -151,7 +123,6 @@
 
   // ---------- Lettere che prendono peso ----------
   if (!finePointer || reduceMotion) return;
-
 
   const hero = document.querySelector(".hero-image") || title;
   let mouseX = 0;
