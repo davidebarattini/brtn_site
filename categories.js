@@ -61,6 +61,7 @@
     let running = false;
     let hoverToken = 0;
     let activeLink = null; // voce sotto il cursore, se c'è
+    let cleanupTimer = 0;
 
     function tick() {
       x += (targetX - x) * 0.18;
@@ -83,9 +84,23 @@
     }
 
     function show(img, source = img) {
-      setShape(source);
-      imgs.forEach((i) => i.classList.toggle("is-active", i === img));
+      if (!float.classList.contains("is-visible")) {
+        // Da nascosta cambia formato di colpo: niente riquadro che si
+        // allarga o si stringe mentre compare
+        float.classList.add("snap");
+        setShape(source);
+        void float.offsetWidth;
+        float.classList.remove("snap");
+      } else {
+        setShape(source);
+      }
+      float.querySelectorAll("img").forEach((i) => i.classList.toggle("is-active", i === img));
       float.classList.add("is-visible");
+      // Le foto aggiunte per i passaggi precedenti, ormai sparite, si tolgono
+      clearTimeout(cleanupTimer);
+      cleanupTimer = setTimeout(() => {
+        float.querySelectorAll("img[data-temp]:not(.is-active)").forEach((i) => i.remove());
+      }, 700);
       if (!running) {
         running = true;
         requestAnimationFrame(tick);
@@ -140,18 +155,24 @@
           show(img);
           return;
         }
-        // La nuova foto compare solo quando è caricata (niente riquadro vuoto)
+        // La nuova foto compare solo quando è caricata e decodificata (niente
+        // riquadro vuoto né scatti). Ogni volta è un <img> nuovo, sopra a
+        // quello di prima: cambiare il src di una foto ancora visibile (o che
+        // sta svanendo) la faceva saltare di colpo
         const loader = new Image();
+        loader.alt = "";
+        loader.dataset.temp = "";
         const done = () => {
           if (token !== hoverToken) return; // il mouse è già su un'altra voce
-          img.src = next;
-          show(img, loader); // img non ha ancora le dimensioni della nuova foto
+          float.appendChild(loader);
+          void loader.offsetWidth; // parte da trasparente, poi sfuma
+          show(loader);
         };
-        loader.onload = done;
         loader.onerror = () => {
           if (token === hoverToken) show(img);
         };
         loader.src = next;
+        (loader.decode ? loader.decode() : Promise.resolve()).then(done, () => {});
       });
       link.addEventListener("mouseleave", hide);
     });
