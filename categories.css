@@ -75,7 +75,7 @@ body:has(.cat-list-section) .project-info-only {
   margin: -180px 0 0 -120px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s ease, width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: opacity 0.2s ease, width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     height 0.45s cubic-bezier(0.22, 1, 0.36, 1), margin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
@@ -92,7 +92,11 @@ body:has(.cat-list-section) .project-info-only {
 
 /* Cambio di formato istantaneo quando la foto è nascosta */
 .cat-float.snap {
-  transition: opacity 0.35s ease;
+  transition: opacity 0.2s ease;
+}
+
+.cat-float.snap img {
+  transition: none;
 }
 
 .cat-float img {

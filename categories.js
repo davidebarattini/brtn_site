@@ -10,24 +10,24 @@
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-  // Elenchi delle foto delle gallerie, scaricati al primo passaggio del mouse
+  // Elenchi delle foto delle gallerie, scaricati quando la sezione si avvicina
   const GALLERIES = { action: "action", people: "people", places: "places" };
   const pools = {};
   const lastPick = {};
-  let poolsRequested = false;
+  let poolsPromise = null;
 
   function loadPools() {
-    if (poolsRequested) return;
-    poolsRequested = true;
-    Object.entries(GALLERIES).forEach(([cat, key]) => {
+    if (poolsPromise) return poolsPromise;
+    poolsPromise = Promise.all(Object.entries(GALLERIES).map(([cat, key]) =>
       fetch(`/galleries/${key}.json`, { cache: "no-cache" })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           const images = Array.isArray(data?.images) ? data.images : [];
           if (images.length) pools[cat] = images.map((img) => `/${img.thumb || img.src}`);
         })
-        .catch(() => {});
-    });
+        .catch(() => {})
+    ));
+    return poolsPromise;
   }
 
   // Foto a caso della categoria, mai uguale all'ultima mostrata
@@ -62,6 +62,40 @@
     let hoverToken = 0;
     let activeLink = null; // voce sotto il cursore, se c'è
     let cleanupTimer = 0;
+    const ready = {};   // prossima foto di ogni voce, già scaricata e decodificata
+    const pending = {}; // foto in preparazione
+    const shown = {};   // ultima foto mostrata per ogni voce
+
+    // Prepara in anticipo la prossima foto: al passaggio del mouse è già pronta
+    function prepare(cat) {
+      if (ready[cat] || pending[cat]) return;
+      pending[cat] = loadPools().then(() => {
+        const src = randomPhoto(cat);
+        if (!src) return;
+        const photo = new Image();
+        photo.alt = "";
+        photo.dataset.temp = "";
+        photo.src = src;
+        return photo.decode().then(() => { ready[cat] = photo; });
+      }).catch(() => {}).then(() => { pending[cat] = null; });
+    }
+
+    function prepareAll() {
+      imgs.forEach((i) => {
+        i.loading = "eager"; // foto della card: riserva se la prossima non è pronta
+        prepare(i.dataset.cat);
+      });
+    }
+
+    // Parte quando la sezione si avvicina allo schermo (o si apre il menu)
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        prepareAll();
+      }, { rootMargin: "800px 0px" });
+      io.observe(section);
+    }
 
     function tick() {
       x += (targetX - x) * 0.18;
@@ -84,17 +118,21 @@
     }
 
     function show(img, source = img) {
+      const activate = () =>
+        float.querySelectorAll("img").forEach((i) => i.classList.toggle("is-active", i === img));
       if (!float.classList.contains("is-visible")) {
         // Da nascosta cambia formato di colpo: niente riquadro che si
         // allarga o si stringe mentre compare
+        // e la foto è già piena: sfuma solo il riquadro
         float.classList.add("snap");
         setShape(source);
+        activate();
         void float.offsetWidth;
         float.classList.remove("snap");
       } else {
         setShape(source);
+        activate();
       }
-      float.querySelectorAll("img").forEach((i) => i.classList.toggle("is-active", i === img));
       float.classList.add("is-visible");
       // Le foto aggiunte per i passaggi precedenti, ormai sparite, si tolgono
       clearTimeout(cleanupTimer);
@@ -138,7 +176,6 @@
 
     section.querySelectorAll("[data-cat]").forEach((link) => {
       link.addEventListener("mouseenter", (e) => {
-        loadPools();
         const cat = link.dataset.cat;
         const img = imgs.find((i) => i.dataset.cat === cat);
         if (!img) return;
@@ -150,29 +187,33 @@
           float.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         }
         const token = ++hoverToken;
-        const next = randomPhoto(cat);
-        if (!next) {
-          show(img);
-          return;
+        let revealed = false;
+        const reveal = () => {
+          if (revealed || token !== hoverToken) return; // il mouse è già su un'altra voce
+          revealed = true;
+          // Foto nuova se è pronta, altrimenti l'ultima vista o quella della
+          // card: mai aspettare il download. Ogni foto è un <img> a sé, così
+          // quella che sta svanendo non cambia di colpo
+          const photo = ready[cat] || shown[cat] || img;
+          if (photo === ready[cat]) {
+            ready[cat] = null;
+            shown[cat] = photo;
+          }
+          if (photo.parentNode !== float) {
+            float.appendChild(photo);
+            void photo.offsetWidth; // parte da trasparente, poi sfuma
+          }
+          show(photo);
+          prepare(cat); // la foto per il prossimo passaggio
+        };
+        if (ready[cat] || shown[cat] || (img.complete && img.naturalWidth)) {
+          reveal();
+        } else {
+          // Nemmeno la foto della card è arrivata: si mostra la prima pronta
+          prepareAll();
+          img.addEventListener("load", reveal, { once: true });
+          pending[cat]?.then(reveal);
         }
-        // La nuova foto compare solo quando è caricata e decodificata (niente
-        // riquadro vuoto né scatti). Ogni volta è un <img> nuovo, sopra a
-        // quello di prima: cambiare il src di una foto ancora visibile (o che
-        // sta svanendo) la faceva saltare di colpo
-        const loader = new Image();
-        loader.alt = "";
-        loader.dataset.temp = "";
-        const done = () => {
-          if (token !== hoverToken) return; // il mouse è già su un'altra voce
-          float.appendChild(loader);
-          void loader.offsetWidth; // parte da trasparente, poi sfuma
-          show(loader);
-        };
-        loader.onerror = () => {
-          if (token === hoverToken) show(img);
-        };
-        loader.src = next;
-        (loader.decode ? loader.decode() : Promise.resolve()).then(done, () => {});
       });
       link.addEventListener("mouseleave", hide);
     });
